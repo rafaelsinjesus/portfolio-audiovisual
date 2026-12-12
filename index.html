@@ -24,18 +24,18 @@
     .hero-megaphone.title-in .megaphone-sound{animation:voice-lines 1.8s ease-out .25s infinite}
     @keyframes megaphone-float{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -4px;rotate:1deg}}
     @keyframes voice-lines{0%{opacity:0;transform:scale(.94)}35%{opacity:.85;transform:scale(1)}100%{opacity:.12;transform:scale(1.04)}}
-    .about-writing{position:absolute;z-index:2;left:calc(100% + 12px);top:24px;width:clamp(205px,27vw,310px);opacity:0;transform:translateY(8px);transition:opacity .65s ease,transform .8s cubic-bezier(.16,1,.3,1);pointer-events:none}
+    .about-writing{position:absolute;z-index:2;left:calc(100% + 12px);top:28px;width:clamp(132px,14vw,165px);opacity:0;transform:translateY(8px);transition:opacity .65s ease,transform .8s cubic-bezier(.16,1,.3,1);pointer-events:none}
     .about-writing svg{display:block;width:100%;height:auto;overflow:visible}
     .about-writing.title-in{opacity:1;transform:translateY(0)}
-    .writing-name{font-family:var(--serif);font-size:34px;font-style:italic;font-weight:500;fill:#1B2781}
+    .writing-name{font-family:var(--serif);font-size:21px;font-style:italic;font-weight:500;fill:#1B2781}
     .signature-mask{width:0}
-    .about-writing.title-in .signature-mask{animation:signature-write 1.75s cubic-bezier(.4,0,.2,1) .2s forwards}
-    .writing-pen{opacity:0;transform:translate(35px,96px);transform-origin:0 0}
-    .about-writing.title-in .writing-pen{opacity:1;animation:pen-follow 1.75s cubic-bezier(.4,0,.2,1) .2s both}
-    @keyframes signature-write{to{width:270px}}
-    @keyframes pen-follow{0%{transform:translate(35px,96px)}100%{transform:translate(305px,96px)}}
-    @media(max-width:700px){.hero-megaphone{right:2px;top:-66px;width:86px}.about-writing{position:relative;left:auto;top:auto;width:240px;margin:15px 0 0 4px}}
-    @media(prefers-reduced-motion:reduce){.hero-megaphone,.hero-megaphone.title-in,.about-writing,.about-writing.title-in{transition:none;animation:none;opacity:1;transform:none}.hero-megaphone.title-in .megaphone-sound{animation:none!important;opacity:.8}.about-writing.title-in .signature-mask{animation:none!important;width:305px}.about-writing.title-in .writing-pen{animation:none!important;opacity:1;transform:translate(305px,96px)}}
+    .about-writing.title-in .signature-mask{animation:signature-write 1.45s cubic-bezier(.4,0,.2,1) .2s forwards}
+    .writing-pen{opacity:0;transform:translate(18px,56px);transform-origin:0 0}
+    .about-writing.title-in .writing-pen{opacity:1;animation:pen-follow 1.45s cubic-bezier(.4,0,.2,1) .2s both}
+    @keyframes signature-write{to{width:135px}}
+    @keyframes pen-follow{0%{transform:translate(18px,56px)}100%{transform:translate(153px,56px)}}
+    @media(max-width:700px){.hero-megaphone{right:2px;top:-66px;width:86px}.about-writing{position:relative;left:auto;top:auto;width:145px;margin:12px 0 0 4px}}
+    @media(prefers-reduced-motion:reduce){.hero-megaphone,.hero-megaphone.title-in,.about-writing,.about-writing.title-in{transition:none;animation:none;opacity:1;transform:none}.hero-megaphone.title-in .megaphone-sound{animation:none!important;opacity:.8}.about-writing.title-in .signature-mask{animation:none!important;width:153px}.about-writing.title-in .writing-pen{animation:none!important;opacity:1;transform:translate(153px,56px)}}
 .about-copy{max-width:630px;color:#59649B;font-size:17px;line-height:1.75}.about-copy p{margin:0 0 20px}.facts{display:flex;gap:44px;margin-top:32px}.fact strong{display:block;color:var(--paper);font-weight:500;font-size:14px}.fact span{display:block;margin-top:6px;font-family:var(--mono);font-size:9px;letter-spacing:.09em;color:var(--muted);text-transform:uppercase}
     .sixpelas{padding:88px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:.7fr 1.3fr;gap:10%}.sixpelas h2{opacity:0;transform:translate3d(0,24px,0);filter:blur(5px);transition:opacity .75s ease,transform .85s cubic-bezier(.16,1,.3,1),filter .75s ease;max-width:360px;font-size:clamp(38px,5vw,68px);font-weight:500;letter-spacing:-.065em;line-height:1;margin:13px 0 0}.sixpelas h2 em{font-family:var(--serif);font-weight:500;display:inline-block;transform:translate3d(0,12px,0);opacity:.55;transition:transform .8s cubic-bezier(.16,1,.3,1) .12s,opacity .7s ease .12s}
     .sixpelas h2.title-in{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
@@ -664,23 +664,17 @@
   </header>
   <main>
     <section class="hero wrap" id="inicio">
-      <div class="hero-copy"><div class="eyebrow">Portfolio audiovisual</div><h1>Comunicar,<br><em>más difícil</em> que nunca.</h1><div class="hero-megaphone" aria-hidden="true"><svg viewBox="0 0 250 170" role="presentation">
+      <div class="hero-copy"><div class="eyebrow">Portfolio audiovisual</div><h1>Comunicar,<br><em>más difícil</em> que nunca.</h1><div class="hero-megaphone" aria-hidden="true"><svg viewBox="0 0 190 130" role="presentation">
   <g stroke="#1B2781" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M78 104 94 151q2 7 10 5l18-7q7-3 4-11l-15-47Z" fill="#29346F"/>
-    <path d="m96 111 13 38 10-4-13-38Z" fill="#F4C86A" stroke-width="2.5"/>
-    <path d="M53 49 146 26 146 116 53 94Z" fill="#F4C86A"/>
-    <path d="M146 26 202 12Q224 69 202 130L146 116Z" fill="#F4C86A"/>
-    <path d="M202 12Q225 69 202 130" fill="none" stroke-width="6"/>
-    <ellipse cx="202" cy="71" rx="14" ry="59" fill="#29346F" stroke-width="5"/>
-    <ellipse cx="203" cy="71" rx="7" ry="47" fill="#FAF0E6" stroke-width="3"/>
-    <path d="M53 49 40 52Q31 55 31 65V79Q31 89 40 92L53 94Z" fill="#FAF0E6"/>
-    <path d="M66 54 143 35" fill="none" stroke="#FAF0E6" stroke-width="5"/>
-    <path d="M74 98 144 116" fill="none" stroke="#1B2781" stroke-width="3" opacity=".55"/>
-    <path d="M91 110 101 143" fill="none" stroke="#FAF0E6" stroke-width="3"/>
+    <path d="M37 43 122 22 122 91 37 75Z" fill="#F4C86A"/>
+    <path d="M122 22 158 12Q177 56 158 101L122 91Z" fill="#F4C86A"/>
+    <path d="M158 12Q177 56 158 101" fill="none"/>
+    <path d="M37 43 25 46Q18 49 18 57V64Q18 72 25 74L37 75Z" fill="#FAF0E6"/>
+    <path d="M65 78 76 112Q78 118 85 116L98 111Q104 108 101 102L91 83Z" fill="#1B2781"/>
+    <path d="m79 87 9 23 8-3-9-23" fill="#F4C86A" stroke-width="2.5"/>
+    <path d="M52 48 116 33" fill="none" stroke="#FAF0E6" stroke-width="4"/>
   </g>
-  <g class="megaphone-sound" fill="none" stroke="#1B2781" stroke-width="4.5" stroke-linecap="round">
-    <path d="M224 48q13 22 0 46M236 36q19 34 0 70"/>
-  </g>
+  <g class="megaphone-sound" fill="none" stroke="#1B2781" stroke-width="4.5" stroke-linecap="round"><path d="M174 43q9 13 0 27M184 34q13 22 0 44"/></g>
 </svg></div><p class="intro">Me llamo Rafael Jesús Fernández Sánchez.</p><p class="intro">Para distinguirme un poco: rafaelsinjesus... Estudiando Comunicación y Creación Audiovisual.</p><p class="intro">Intento de creador audiovisual y fotógrafo.</p></div>
       <div class="hero-art hero-photo" aria-label="Retrato del autor"><img src="media/DSC04007.webp" alt="Retrato del autor en una ventana de piedra" fetchpriority="high" decoding="async"></div>
     </section>
@@ -693,27 +687,18 @@
       <p class="empty-note" hidden>No hay proyectos en esta categoría todavía.</p>
     </section>
     
-    <section class="about wrap" id="sobre-mi"><div class="about-heading"><div class="eyebrow">Un poco sobre mí</div><h2>Historias <em>variopintas.</em></h2><div class="about-writing" aria-hidden="true"><svg viewBox="0 0 350 170" role="presentation">
-  <defs>
-    <linearGradient id="note-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#F1E5D2"/></linearGradient>
-    <clipPath id="signature-reveal"><rect class="signature-mask" x="34" y="0" width="0" height="170"/></clipPath>
-  </defs>
-  <g>
-    <path d="M23 18Q23 12 30 12H304L330 38V143Q330 150 323 150H30Q23 150 23 143Z" fill="#1B2781" opacity=".14" transform="translate(4 5)"/>
-    <path d="M23 18Q23 12 30 12H304L330 38V143Q330 150 323 150H30Q23 150 23 143Z" fill="url(#note-paper)" stroke="#1B2781" stroke-width="3"/>
-    <path d="M304 12V31Q304 38 311 38H330" fill="#F4C86A" stroke="#1B2781" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="M35 28H286" stroke="#F4C86A" stroke-width="4" stroke-linecap="round"/>
-    <path d="M35 126H315" stroke="#1B2781" stroke-opacity=".14" stroke-width="1.5"/>
-  </g>
-  <text class="writing-name" x="35" y="96" clip-path="url(#signature-reveal)">rafaelsinjesus</text>
-  <g class="writing-pen" stroke="#1B2781" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M0 0 -8-17 -8-79Q-8-88 0-91Q8-88 8-79V-17Z" fill="#29346F" stroke-width="2.8"/>
-    <path d="M-5-23H5" fill="none" stroke="#F4C86A" stroke-width="4"/>
-    <path d="M-7-78Q0-84 7-78" fill="none" stroke="#FAF0E6" stroke-width="2.5"/>
-    <path d="M5-75Q17-79 13-57L7-52" fill="none" stroke="#F4C86A" stroke-width="3.5"/>
-    <path d="M-8-17 0 0 8-17Z" fill="#F4C86A" stroke-width="2.5"/>
-    <path d="M0-1V-11" fill="none" stroke="#FAF0E6" stroke-width="1.8"/>
-    <circle cx="0" cy="0" r="2.2" fill="#1B2781" stroke="none"/>
+    <section class="about wrap" id="sobre-mi"><div class="about-heading"><div class="eyebrow">Un poco sobre mí</div><h2>Historias <em>variopintas.</em></h2><div class="about-writing" aria-hidden="true"><svg viewBox="0 0 190 90" role="presentation">
+  <defs><clipPath id="signature-reveal"><rect class="signature-mask" x="18" y="0" width="0" height="90"/></clipPath></defs>
+  <path d="M7 10Q7 6 12 6H164L181 23V78Q181 83 176 83H12Q7 83 7 78Z" fill="#FAF0E6" stroke="#1B2781" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M164 6V18Q164 23 169 23H181" fill="#F4C86A" stroke="#1B2781" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M18 18H150" stroke="#F4C86A" stroke-width="2.5" stroke-linecap="round"/>
+  <text class="writing-name" x="18" y="56" clip-path="url(#signature-reveal)">rafaelsinjesus</text>
+  <g class="writing-pen" stroke="#1B2781" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 0 3-7 9-43Q10-48 14-47L18-46Q22-44 20-39L10-5Z" fill="#F4C86A"/>
+    <path d="M9-40 17-38" fill="none" stroke="#FAF0E6" stroke-width="2.2"/>
+    <path d="M13-44 16-53Q17-56 20-54L22-53Q24-52 22-49L18-43" fill="#1B2781"/>
+    <path d="M0 0 3-7 8-4Z" fill="#1B2781"/>
+    <path d="M3-6 7-5" fill="none" stroke="#FAF0E6" stroke-width="1.2"/>
   </g>
 </svg></div><div class="about-copy"><p>Estudio Comunicación y Creación Audiovisual en la <strong>Universidad de Salamanca (USAL)</strong>. Todavía estoy aprendiendo, probando cosas y descubriendo qué historias me apetece contar. Me tira especialmente la postproducción, aunque también disfruto detrás de la cámara, tanto en foto como en vídeo.</p><div class="facts"><div class="fact"><strong>Badajoz · Salamanca</strong><span>De Badajoz, estudiante en Salamanca</span></div></div></div></section>
     
