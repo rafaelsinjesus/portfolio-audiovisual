@@ -23,7 +23,7 @@
     .about-writing{position:absolute;z-index:2;left:calc(100% + 12px);top:24px;width:clamp(150px,17vw,195px);opacity:0;transform:translateY(7px);transition:opacity .55s ease,transform .65s cubic-bezier(.16,1,.3,1);pointer-events:none}
     .about-writing svg{display:block;width:100%;height:auto;overflow:visible}
     .about-writing.title-in{opacity:1;transform:translateY(0)}
-    .signature-line{fill:none;stroke:#1B2781;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:520;stroke-dashoffset:520}
+    .signature-line{fill:none;stroke:#1B2781;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000}
     .about-writing.title-in .signature-line{animation:signature-draw 3.2s cubic-bezier(.35,.05,.2,1) .25s forwards}
     .writing-pen{opacity:0}
     .about-writing.title-in .writing-pen{opacity:1}
@@ -686,7 +686,7 @@
     <path d="M211 10V25Q211 31 217 31H233" fill="#F4C86A"/>
     <path d="M30 22H196" fill="none" stroke="#F4C86A" stroke-width="3" stroke-linecap="round"/>
   </g>
-  <path id="signature-path" class="signature-line" d="M31 69 C35 61 39 48 43 48 C48 48 42 73 47 73 C51 73 55 59 61 59 C68 59 61 74 68 74 C73 74 78 57 84 57 C91 57 83 74 91 74 C96 74 99 56 105 56 C111 56 104 73 111 73 C116 73 121 58 127 58 C133 58 126 73 133 73 C138 73 142 55 148 55 C154 55 147 73 154 73 C160 73 163 59 169 59 C175 59 168 74 175 74 C181 74 184 58 190 58 C196 58 190 73 197 73 C203 73 207 59 213 59" />
+  <path id="signature-path" class="signature-line" pathLength="1000" d="M29 70 C31 63 33 58 37 59 C41 60 38 66 39 69 C40 72 44 73 48 67 C51 62 49 57 45 58 C40 59 41 70 47 72 C51 74 55 68 57 62 C59 55 60 49 65 49 C70 49 64 59 62 66 C60 72 61 75 65 73 M57 61 C61 60 65 59 69 60 C72 61 72 65 72 69 C72 73 76 73 80 66 C84 59 82 56 78 58 C73 61 75 72 81 73 C86 74 90 67 92 61 C94 55 96 53 99 55 C103 58 98 68 98 72 C98 76 103 74 107 67 C111 60 109 57 105 59 C100 62 102 72 108 73 C113 74 117 67 119 61 C121 55 124 54 127 57 C130 60 125 69 125 73 C125 76 130 74 134 67 C138 60 137 57 133 59 C128 62 130 72 136 73 C141 74 145 67 147 61 C149 55 152 54 155 57 C158 60 153 69 153 73 C153 76 158 74 162 67 C166 60 164 57 160 59 C155 62 157 72 163 73 C168 74 172 67 174 61 C176 55 179 54 182 57 C185 60 180 69 180 73 C180 76 185 74 189 67 C193 60 191 57 187 59 C182 62 184 72 190 73 C195 74 199 67 201 61 C203 55 206 54 209 57 C212 60 207 69 207 73 C207 76 212 74 218 66" />
   <g class="writing-pen" transform="translate(0 0)">
     <path d="M0 0 4-5 12-38Q14-43 19-41L24-39Q28-37 26-32L11-3Z" fill="#F4C86A" stroke="#1B2781" stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M15-34 24-31M19-40 23-49Q25-52 29-50L31-49Q34-47 31-44L25-37" fill="#1B2781" stroke="#1B2781" stroke-width="2"/>
