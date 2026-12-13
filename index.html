@@ -17,20 +17,22 @@
     section{scroll-margin-top:30px}.work{padding:105px 0 110px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:32px}.section-head h2,.about h2,.contact h2{font-size:clamp(38px,5vw,68px);font-weight:500;letter-spacing:-.065em;line-height:1;margin:13px 0 0}.section-head h2 em,.about h2 em,.contact h2 em{font-family:var(--serif);font-weight:500}.count{color:var(--muted);font-size:12px}.filters{display:flex;gap:8px;margin-bottom:24px}.filter{background:transparent;border:1px solid var(--line);padding:9px 14px;border-radius:99px;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.01em;color:#59649B;cursor:pointer}.filter.active,.filter:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.project{grid-column:span 1;min-width:0}.media{position:relative;width:100%;aspect-ratio:16/9;background:var(--green-5);overflow:hidden;display:block;border:0;padding:0;cursor:zoom-in;text-align:left}.project:nth-child(3n+2) .media{aspect-ratio:16/9}.placeholder{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 68% 30%,#1B2781,#777B91 48%,#FAF0E6 82%);transition:transform .5s}.placeholder:before{content:'';width:37%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 33% 28%,#1B2781,#777B91 40%,#777B91 71%,#FAF0E6 77%);box-shadow:14px 25px 48px rgba(16,21,47,.35);opacity:.82}.project:nth-child(2n) .placeholder{background:radial-gradient(ellipse at 35% 70%,#777B91,#777B91 48%,#FAF0E6 82%)}.project:nth-child(2n) .placeholder:before{width:26%;border-radius:3px;transform:rotate(-12deg);background:linear-gradient(135deg,#1B2781,#1B2781 36%,#777B91 78%)}.media:hover .placeholder{transform:scale(1.035)}.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}.narrative-cover{position:absolute;inset:0;overflow:hidden;background:var(--ink)}.narrative-cover video{width:100%;height:100%;object-fit:cover;display:block}.full-short{margin:0 0 28px;color:var(--muted);font-size:12px}.full-short summary{cursor:pointer;width:max-content;border-bottom:1px solid var(--line);padding:4px 0 6px;color:#59649B}.full-short video{margin-bottom:12px!important}.media:after{content:none}.media{cursor:pointer}.media{cursor:pointer}.media-hint{position:absolute;left:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:10px;padding:8px 11px;background:rgba(250,240,230,.94);color:#1B2781;font:700 10px var(--sans);letter-spacing:.06em;text-transform:uppercase;opacity:0;transform:translateY(5px);transition:opacity .22s ease,transform .22s ease}.media-hint b{font-size:15px;line-height:.7}.media:hover .media-hint,.media:focus-visible .media-hint{opacity:1;transform:translateY(0)}@media(hover:none){.media-hint{opacity:1;transform:none}}.project-info{display:flex;justify-content:space-between;gap:16px;padding-top:13px}.project-title{font-size:16px;font-weight:500}.project-meta{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-top:6px}.project-type{color:var(--muted);font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.01em;text-align:right;padding-top:4px}.empty-note{color:var(--muted);font-size:13px;margin:28px 0 0;line-height:1.6}
     .about{padding:88px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:.7fr 1.3fr;gap:10%}.about-heading{position:relative;min-width:0}.about h2{max-width:360px}
     /* Ilustraciones sencillas, como pequeños emojis dibujados a mano */
-    .hero-megaphone{position:absolute;z-index:3;right:-126px;top:34px;width:clamp(112px,13vw,158px);opacity:0;transform:translateY(8px) rotate(-5deg);transform-origin:48% 60%;transition:opacity .55s ease,transform .65s cubic-bezier(.16,1,.3,1);pointer-events:none}
+    .hero-megaphone{position:absolute;z-index:3;right:-112px;top:30px;width:clamp(104px,12vw,145px);opacity:0;transform:translateY(8px) rotate(-5deg);transform-origin:48% 60%;transition:opacity .55s ease,transform .65s cubic-bezier(.16,1,.3,1);pointer-events:none}
     .hero-megaphone svg{display:block;width:100%;height:auto;overflow:visible}
     .hero-megaphone.title-in{opacity:1;transform:translateY(0) rotate(0)}
-    .about-writing{position:absolute;z-index:2;left:calc(100% + 12px);top:24px;width:clamp(150px,17vw,195px);opacity:0;transform:translateY(7px);transition:opacity .55s ease,transform .65s cubic-bezier(.16,1,.3,1);pointer-events:none}
+    .megaphone-sound{opacity:0;transform-origin:124px 45px}
+    .hero-megaphone.title-in .megaphone-sound{animation:voice-lines 1.8s ease-out .25s infinite}
+    @keyframes voice-lines{0%{opacity:0;transform:scale(.94)}35%{opacity:1;transform:scale(1)}100%{opacity:.18;transform:scale(1.04)}}
+    .about-writing{position:absolute;z-index:2;left:calc(100% + 12px);top:24px;width:clamp(126px,14vw,158px);opacity:0;transform:translateY(7px);transition:opacity .55s ease,transform .65s cubic-bezier(.16,1,.3,1);pointer-events:none}
     .about-writing svg{display:block;width:100%;height:auto;overflow:visible}
     .about-writing.title-in{opacity:1;transform:translateY(0)}
-    .signature-line{fill:none;stroke:#1B2781;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000}
-    .about-writing.title-in .signature-line{animation:signature-draw 3.2s cubic-bezier(.35,.05,.2,1) .25s forwards}
+    .signature-line{fill:none;stroke:#1B2781;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000}
+    .about-writing.title-in .signature-line{animation:signature-draw 3.6s cubic-bezier(.35,.05,.2,1) .25s forwards}
     .writing-pen{opacity:0}
     .about-writing.title-in .writing-pen{opacity:1}
-    .writing-pen motion{display:block}
     @keyframes signature-draw{to{stroke-dashoffset:0}}
-    @media(max-width:700px){.hero-megaphone{right:2px;top:-66px;width:86px}.about-writing{position:relative;left:auto;top:auto;width:155px;margin:12px 0 0 4px}}
-    @media(prefers-reduced-motion:reduce){.hero-megaphone,.hero-megaphone.title-in,.about-writing,.about-writing.title-in{transition:none;animation:none;opacity:1;transform:none}.signature-line{stroke-dashoffset:0}}
+    @media(max-width:700px){.hero-megaphone{right:2px;top:-58px;width:78px}.about-writing{position:relative;left:auto;top:auto;width:142px;margin:12px 0 0 4px}}
+    @media(prefers-reduced-motion:reduce){.hero-megaphone,.hero-megaphone.title-in,.about-writing,.about-writing.title-in{transition:none;animation:none;opacity:1;transform:none}.signature-line{stroke-dashoffset:0}.megaphone-sound{opacity:.9}}
 .about-copy{max-width:630px;color:#59649B;font-size:17px;line-height:1.75}.about-copy p{margin:0 0 20px}.facts{display:flex;gap:44px;margin-top:32px}.fact strong{display:block;color:var(--paper);font-weight:500;font-size:14px}.fact span{display:block;margin-top:6px;font-family:var(--mono);font-size:9px;letter-spacing:.09em;color:var(--muted);text-transform:uppercase}
     .sixpelas{padding:88px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:.7fr 1.3fr;gap:10%}.sixpelas h2{opacity:0;transform:translate3d(0,24px,0);filter:blur(5px);transition:opacity .75s ease,transform .85s cubic-bezier(.16,1,.3,1),filter .75s ease;max-width:360px;font-size:clamp(38px,5vw,68px);font-weight:500;letter-spacing:-.065em;line-height:1;margin:13px 0 0}.sixpelas h2 em{font-family:var(--serif);font-weight:500;display:inline-block;transform:translate3d(0,12px,0);opacity:.55;transition:transform .8s cubic-bezier(.16,1,.3,1) .12s,opacity .7s ease .12s}
     .sixpelas h2.title-in{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
@@ -659,15 +661,19 @@
   </header>
   <main>
     <section class="hero wrap" id="inicio">
-      <div class="hero-copy"><div class="eyebrow">Portfolio audiovisual</div><h1>Comunicar,<br><em>más difícil</em> que nunca.</h1><div class="hero-megaphone" aria-hidden="true"><svg viewBox="0 0 190 150" role="presentation">
-  <g stroke="#1B2781" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M22 58 112 25Q123 21 128 32L145 83Q149 95 137 99L48 119Q34 122 28 108L13 76Q8 64 22 58Z" fill="#F4C86A"/>
-    <path d="M112 25 145 83 165 73Q175 68 171 56L153 17Q148 7 137 12Z" fill="#FAF0E6"/>
-    <path d="M137 12Q148 7 153 17L171 56Q175 68 165 73L145 83 112 25Z" fill="#1B2781"/>
-    <path d="M51 111 75 105 93 137Q97 145 88 149L75 153Q67 155 63 147L42 116Z" fill="#F4C86A"/>
-    <path d="M23 60 112 27" fill="none" stroke="#FFF8EC" stroke-width="3"/>
+      <div class="hero-copy"><div class="eyebrow">Portfolio audiovisual</div><h1>Comunicar,<br><em>más difícil</em> que nunca.</h1><div class="hero-megaphone" aria-hidden="true"><svg viewBox="0 0 150 120" role="presentation">
+  <g stroke="#1B2781" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 43 78 22Q86 19 90 28L105 67Q109 76 100 80L45 100Q35 103 30 93L15 57Q11 47 22 43Z" fill="#F4C86A"/>
+    <path d="M78 22 105 67 124 59Q133 55 129 45L113 10Q109 2 100 7Z" fill="#FAF0E6"/>
+    <path d="M100 7Q109 2 113 10L129 45Q133 55 124 59L105 67 78 22Z" fill="#1B2781"/>
+    <path d="M43 94 63 87 81 111Q85 117 78 120L68 124Q61 126 57 119L34 99Z" fill="#1B2781"/>
+    <path d="M24 45 78 25" fill="none" stroke="#FFF8EC" stroke-width="2.5"/>
   </g>
-  <g fill="#F4C86A" stroke="#1B2781" stroke-width="2.5" stroke-linejoin="round"><path d="M154 1 165 0 160 19 153 18Z"/><path d="M178 20 189 24 174 38 168 33Z"/><path d="M180 54 190 62 173 69 170 62Z"/></g>
+  <g class="megaphone-sound" fill="#F4C86A" stroke="#1B2781" stroke-width="2.5" stroke-linejoin="round">
+    <path d="m118 0 9 2-7 14-7-2Z"/>
+    <path d="m139 17 8 6-13 9-5-6Z"/>
+    <path d="m139 48 8 8-15 5-3-7Z"/>
+  </g>
 </svg></div><p class="intro">Me llamo Rafael Jesús Fernández Sánchez.</p><p class="intro">Para distinguirme un poco: rafaelsinjesus... Estudiando Comunicación y Creación Audiovisual.</p><p class="intro">Intento de creador audiovisual y fotógrafo.</p></div>
       <div class="hero-art hero-photo" aria-label="Retrato del autor"><img src="media/DSC04007.webp" alt="Retrato del autor en una ventana de piedra" fetchpriority="high" decoding="async"></div>
     </section>
@@ -680,18 +686,18 @@
       <p class="empty-note" hidden>No hay proyectos en esta categoría todavía.</p>
     </section>
     
-    <section class="about wrap" id="sobre-mi"><div class="about-heading"><div class="eyebrow">Un poco sobre mí</div><h2>Historias <em>variopintas.</em></h2><div class="about-writing" aria-hidden="true"><svg viewBox="0 0 250 112" role="presentation">
-  <g stroke="#1B2781" stroke-width="3" stroke-linejoin="round">
-    <path d="M17 18Q17 10 25 10H211L233 31V91Q233 99 225 99H25Q17 99 17 91Z" fill="#FAF0E6"/>
-    <path d="M211 10V25Q211 31 217 31H233" fill="#F4C86A"/>
-    <path d="M30 22H196" fill="none" stroke="#F4C86A" stroke-width="3" stroke-linecap="round"/>
-  </g>
-  <path id="signature-path" class="signature-line" pathLength="1000" d="M29 70 C31 63 33 58 37 59 C41 60 38 66 39 69 C40 72 44 73 48 67 C51 62 49 57 45 58 C40 59 41 70 47 72 C51 74 55 68 57 62 C59 55 60 49 65 49 C70 49 64 59 62 66 C60 72 61 75 65 73 M57 61 C61 60 65 59 69 60 C72 61 72 65 72 69 C72 73 76 73 80 66 C84 59 82 56 78 58 C73 61 75 72 81 73 C86 74 90 67 92 61 C94 55 96 53 99 55 C103 58 98 68 98 72 C98 76 103 74 107 67 C111 60 109 57 105 59 C100 62 102 72 108 73 C113 74 117 67 119 61 C121 55 124 54 127 57 C130 60 125 69 125 73 C125 76 130 74 134 67 C138 60 137 57 133 59 C128 62 130 72 136 73 C141 74 145 67 147 61 C149 55 152 54 155 57 C158 60 153 69 153 73 C153 76 158 74 162 67 C166 60 164 57 160 59 C155 62 157 72 163 73 C168 74 172 67 174 61 C176 55 179 54 182 57 C185 60 180 69 180 73 C180 76 185 74 189 67 C193 60 191 57 187 59 C182 62 184 72 190 73 C195 74 199 67 201 61 C203 55 206 54 209 57 C212 60 207 69 207 73 C207 76 212 74 218 66" />
-  <g class="writing-pen" transform="translate(0 0)">
-    <path d="M0 0 4-5 12-38Q14-43 19-41L24-39Q28-37 26-32L11-3Z" fill="#F4C86A" stroke="#1B2781" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="M15-34 24-31M19-40 23-49Q25-52 29-50L31-49Q34-47 31-44L25-37" fill="#1B2781" stroke="#1B2781" stroke-width="2"/>
-    <path d="M0 0 4-5 8-2Z" fill="#1B2781" stroke="#1B2781" stroke-width="1.5"/>
-    <animateMotion dur="3.2s" begin=".25s" fill="freeze" rotate="auto"><mpath href="#signature-path"/></animateMotion>
+    <section class="about wrap" id="sobre-mi"><div class="about-heading"><div class="eyebrow">Un poco sobre mí</div><h2>Historias <em>variopintas.</em></h2><div class="about-writing" aria-hidden="true"><svg viewBox="0 0 210 112" role="presentation">
+  <path d="M25 19 42 8H183Q188 8 188 14V91Q188 97 182 97H31Q25 97 25 91Z" fill="#FAF0E6" stroke="#1B2781" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M15 27 25 19V91Q25 97 31 97H173L163 105H24Q15 105 15 98Z" fill="#F4C86A" stroke="#1B2781" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M42 8V20Q42 25 48 25H188" fill="none" stroke="#1B2781" stroke-width="2.5" stroke-linejoin="round"/>
+  <path id="signature-path" class="signature-line" pathLength="1000" d="M39 61 C42 55 46 53 49 56 C51 58 47 65 49 68 C51 71 56 66 59 61 C62 56 66 55 68 58 C70 61 65 67 65 70 C65 73 70 72 73 66 C76 60 79 53 82 48 C84 45 87 46 87 50 C87 54 83 63 83 68 C83 72 88 71 91 65 C94 59 98 57 101 60 C103 63 98 68 99 71 C100 74 105 71 108 65 C111 59 114 57 117 60 C119 63 114 69 115 72 C116 75 121 71 124 65 C127 59 130 58 133 61 C135 64 130 69 131 72 C132 75 137 72 140 66 C143 60 147 58 150 61 C152 64 147 70 148 73 C149 76 154 72 157 66 C160 60 164 58 167 61 C169 64 164 70 165 73 C166 76 171 72 175 66"/>
+  <g class="writing-pen" transform="translate(0 0)" stroke="#1B2781" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-29 -3  -4 -3Q0 -3 0 0Q0 3 -4 3H-29Z" fill="#F4C86A"/>
+    <path d="M-29 -3 -34 -1.5V1.5L-29 3Z" fill="#1B2781"/>
+    <path d="M-10 -3V3M-7 -3V3" fill="none" stroke="#FAF0E6" stroke-width="1.5"/>
+    <path d="M-4 -3 0 0-4 3" fill="#1B2781"/>
+    <path d="M-27 -3V-5Q-27 -7 -24 -7H-17Q-14 -7 -14 -3" fill="none"/>
+    <animateMotion dur="3.6s" begin=".25s" fill="freeze" rotate="auto"><mpath href="#signature-path"/></animateMotion>
   </g>
 </svg></div><div class="about-copy"><p>Estudio Comunicación y Creación Audiovisual en la <strong>Universidad de Salamanca (USAL)</strong>. Todavía estoy aprendiendo, probando cosas y descubriendo qué historias me apetece contar. Me tira especialmente la postproducción, aunque también disfruto detrás de la cámara, tanto en foto como en vídeo.</p><div class="facts"><div class="fact"><strong>Badajoz · Salamanca</strong><span>De Badajoz, estudiante en Salamanca</span></div></div></div></section>
     
