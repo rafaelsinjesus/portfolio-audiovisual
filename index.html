@@ -984,7 +984,7 @@
           const scene=p.scenes[Number(button.dataset.sceneIndex)],media=button.querySelector('.scene-preview-media');
           if(scene.previewSegments){const cover=document.createElement('span');cover.className='scene-preview-still';cover.textContent=scene.title;media.appendChild(cover)}
           else if(scene.preview){const video=document.createElement('video');video.dataset.src=scene.preview;video.muted=true;video.autoplay=true;video.loop=true;video.playsInline=true;video.preload='none';media.appendChild(video);if(scenePreviewObserver)scenePreviewObserver.observe(video);else{video.src=video.dataset.src;video.play().catch(()=>{})}}
-          else{media.textContent=scene.title;media.classList.add('scene-preview-still')}
+          else{const thumbnail=document.createElement('img');thumbnail.src='https://img.youtube.com/vi/'+scene.youtubeId+'/hqdefault.jpg';thumbnail.alt='Portada de YouTube: '+scene.title;thumbnail.loading='lazy';thumbnail.decoding='async';media.appendChild(thumbnail)}
           button.addEventListener('click',()=>showShort(scene,p));
         });
       }
