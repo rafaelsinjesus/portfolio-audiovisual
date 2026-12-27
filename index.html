@@ -755,84 +755,90 @@
     function startCrossfadeSequence(container,clips){
       if(!container||!clips.length)return;
       container.innerHTML='';
-      const players=[0,1].map(()=>{
-        const v=document.createElement('video');
-        v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';
-        v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .65s ease';
-        container.appendChild(v);return v;
+      const layers=[0,1].map(()=>{
+        const el=document.createElement('div');
+        el.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .65s ease;overflow:hidden';
+        container.appendChild(el);return el;
       });
-      let index=0,active=0,switching=false,sequenceToken=0;
-      function prepare(video,clip){
+      let index=0,active=0,switching=false,sequenceToken=0,imageTimer=null;
+      const isImage=src=>/\.(?:jpe?g|png|webp)(?:[?#].*)?$/i.test(src)||src.includes('i.ytimg.com/');
+      function prepare(layer,clip){
         return new Promise((resolve,reject)=>{
-          let settled=false;
-          const done=()=>{if(settled)return;settled=true;video.removeEventListener('canplay',onReady);video.removeEventListener('error',onError);resolve();};
-          const onReady=()=>{
-            if(clip.start!=null&&Math.abs(video.currentTime-clip.start)>.15){
-              const onSeek=()=>{video.removeEventListener('seeked',onSeek);done();};
-              video.addEventListener('seeked',onSeek,{once:true});
-              try{video.currentTime=clip.start}catch(e){video.removeEventListener('seeked',onSeek);done()}
-            }else done();
-          };
-          const onError=()=>{if(settled)return;settled=true;video.removeEventListener('canplay',onReady);reject(new Error('No se pudo cargar el preview'))};
-          video.pause();video.style.opacity='0';video.src=clip.src;video.load();
-          video.addEventListener('canplay',onReady);
-          video.addEventListener('error',onError,{once:true});
-          if(video.readyState>=3)onReady();
+          layer.innerHTML='';
+          let media;
+          if(isImage(clip.src)){
+            media=document.createElement('img');
+            media.alt='Fotograma de una práctica de Narrativas';
+            media.loading='eager';media.decoding='async';
+            media.style.cssText='display:block;width:100%;height:100%;object-fit:cover';
+            media.onload=()=>resolve();
+            media.onerror=()=>reject(new Error('No se pudo cargar la miniatura'));
+            media.src=clip.src;
+          }else{
+            media=document.createElement('video');
+            media.muted=true;media.defaultMuted=true;media.playsInline=true;media.preload='auto';
+            media.style.cssText='display:block;width:100%;height:100%;object-fit:cover';
+            media.addEventListener('canplay',()=>{
+              if(clip.start!=null&&Math.abs(media.currentTime-clip.start)>.15){
+                const onSeek=()=>resolve();
+                media.addEventListener('seeked',onSeek,{once:true});
+                try{media.currentTime=clip.start}catch(e){resolve()}
+              }else resolve();
+            },{once:true});
+            media.addEventListener('error',()=>reject(new Error('No se pudo cargar el preview')),{once:true});
+            media.src=clip.src;media.load();
+          }
+          layer.appendChild(media);
         });
+      }
+      function scheduleCurrent(layer,clip){
+        clearTimeout(imageTimer);
+        const media=layer.firstElementChild;
+        if(!media)return;
+        if(media.tagName==='IMG'){
+          imageTimer=window.setTimeout(advance,2600);
+        }else{
+          const check=()=>{
+            if(switching||layers[active]!==layer)return;
+            const remaining=clip.end!=null?clip.end-media.currentTime:media.duration-media.currentTime;
+            if(Number.isFinite(remaining)&&remaining<=.22)advance();
+          };
+          media.addEventListener('timeupdate',check);
+          media.addEventListener('ended',advance,{once:true});
+        }
       }
       async function advance(){
         if(switching)return;
         switching=true;
-        const token=++sequenceToken,old=active,next=1-active;
-        const nextIndex=(index+1)%clips.length;
-        const currentClip=clips[index],nextClip=clips[nextIndex];
-        // Dentro del mismo corto, saltamos al siguiente fragmento sin fundido.
-        if(currentClip.src===nextClip.src){
-          const video=players[old];
-          video.pause();
-          index=nextIndex;
-          const seek=()=>{
-            if(token!==sequenceToken)return;
-            video.play().catch(()=>{});
-            switching=false;
-          };
-          if(nextClip.start!=null&&Math.abs(video.currentTime-nextClip.start)>.12){
-            video.addEventListener('seeked',seek,{once:true});
-            try{video.currentTime=nextClip.start}catch(e){video.removeEventListener('seeked',seek);seek()}
-          }else seek();
-          return;
-        }
-        players[old].pause();
+        const token=++sequenceToken,old=active,next=1-active,nextIndex=(index+1)%clips.length;
+        clearTimeout(imageTimer);
+        const oldMedia=layers[old].firstElementChild;
+        if(oldMedia&&oldMedia.tagName==='VIDEO')oldMedia.pause();
         try{
-          await prepare(players[next],nextClip);
+          await prepare(layers[next],clips[nextIndex]);
           if(token!==sequenceToken)return;
-          await players[next].play();
+          const nextMedia=layers[next].firstElementChild;
+          if(nextMedia&&nextMedia.tagName==='VIDEO')await nextMedia.play().catch(()=>{});
           if(token!==sequenceToken)return;
-          players[next].style.opacity='1';
-          players[old].style.opacity='0';
+          layers[next].style.opacity='1';layers[old].style.opacity='0';
           window.setTimeout(()=>{
             if(token!==sequenceToken)return;
-            players[old].pause();
+            const previous=layers[old].firstElementChild;
+            if(previous&&previous.tagName==='VIDEO')previous.pause();
             active=next;index=nextIndex;switching=false;
+            scheduleCurrent(layers[active],clips[index]);
           },700);
         }catch(error){
           if(token!==sequenceToken)return;
-          players[old].style.opacity='1';
-          switching=false;
-          window.setTimeout(advance,900);
+          layers[old].style.opacity='1';switching=false;
+          imageTimer=window.setTimeout(advance,900);
         }
       }
-      players.forEach((video,playerIndex)=>video.addEventListener('timeupdate',()=>{
-        if(switching||active!==playerIndex)return;
-        const clip=clips[index];
-        const remaining=clip.end!=null?clip.end-video.currentTime:video.duration-video.currentTime;
-        if(Number.isFinite(remaining)&&remaining<=.22)advance();
-      }));
-      players.forEach((video,playerIndex)=>video.addEventListener('ended',()=>{
-        if(!switching&&active===playerIndex)advance();
-      }));
-      prepare(players[0],clips[0]).then(()=>{
-        players[0].play().then(()=>{players[0].style.opacity='1'}).catch(()=>{players[0].style.opacity='1'});
+      prepare(layers[0],clips[0]).then(()=>{
+        const first=layers[0].firstElementChild;
+        if(first&&first.tagName==='VIDEO')first.play().catch(()=>{});
+        layers[0].style.opacity='1';
+        scheduleCurrent(layers[0],clips[0]);
       }).catch(()=>{});
     }
     function render(filter='Todos'){
