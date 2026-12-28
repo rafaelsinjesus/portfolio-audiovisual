@@ -26,7 +26,7 @@
     .about-title-line h2.title-in + .about-pen .pen-clicker,.about-title-line h2.title-in + .about-pen .pen-clicker-highlight{animation:pen-click .55s cubic-bezier(.2,.8,.25,1) .38s both}
     .about-pen .pen-rays{opacity:0;transform-box:fill-box;transform-origin:center}
     .about-title-line h2.title-in + .about-pen .pen-rays{animation:pen-rays-in .5s ease .42s both}
-    @keyframes pen-arrive{0%{transform:translateY(12px)}65%{transform:translateY(-3px)}100%{transform:translateY(0)}}
+    @keyframes pen-arrive{0%{transform:translateY(12px) rotate(-13deg)}65%{transform:translateY(-3px) rotate(4deg)}100%{transform:translateY(0) rotate(0deg)}}
     @keyframes pen-click{0%,100%{transform:translateY(0)}38%,68%{transform:translateY(5px)}}
     @keyframes pen-rays-in{0%{opacity:0;transform:scale(.6)}65%{opacity:1;transform:scale(1.12)}100%{opacity:.9;transform:scale(1)}}
     @media(max-width:700px){.about-title-line{gap:8px}.about-pen{width:clamp(48px,13vw,72px)}}
