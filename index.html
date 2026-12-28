@@ -1102,11 +1102,14 @@ const titleObserverPending=new WeakMap();
 const titleObserver=('IntersectionObserver'in window)?new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
     const el=entry.target;
-    const visible=entry.isIntersecting&&entry.intersectionRatio>=0.01;
+    const visible=entry.isIntersecting;
     const pending=titleObserverPending.get(el);
     if(pending)clearTimeout(pending);
+    // Un pequeño margen evita invertir una transición por microcambios del scroll.
+    // La moneda necesita más tiempo porque su entrada incluye un giro largo.
+    const delay=el.matches('#seis-pelas h2')?260:90;
     const timer=setTimeout(()=>{
-      if(!el.isConnected)return;
+      if(!el.isConnected){titleObserverPending.delete(el);return}
       if(el.matches('.work-heading,.about-heading,.contact-intro')){
         el.classList.toggle('is-visible',visible);
         const heading=el.querySelector('h2');
@@ -1117,10 +1120,10 @@ const titleObserver=('IntersectionObserver'in window)?new IntersectionObserver(e
         if(el.matches('#seis-pelas h2'))el.closest('.sixpelas')?.classList.toggle('coin-in',visible);
       }
       titleObserverPending.delete(el);
-    },140);
+    },delay);
     titleObserverPending.set(el,timer);
   });
-},{threshold:[0,0.01],rootMargin:'-8% 0px -18% 0px'}):null;function watchTitles(root=document){root.querySelectorAll('h1,.work-heading,.about-heading,.contact-intro,.sixpelas h2,.project-detail-heading h2,.detail-player h3,.project-detail-heading .eyebrow').forEach(el=>{if(titleObserver)titleObserver.observe(el);else if(el.matches('.work-heading,.about-heading,.contact-intro')){el.classList.add('is-visible');const heading=el.querySelector('h2');if(heading)heading.classList.add('title-in');if(el.matches('.work-heading'))el.querySelector('.projector-art')?.classList.add('title-in')}else{el.classList.add('title-in');if(el.matches('#seis-pelas h2'))el.closest('.sixpelas')?.classList.add('coin-in')}})}watchTitles();const sixPelasVideo=document.querySelector('#seis-pelas .sixpelas-backdrop video');
+},{threshold:0,rootMargin:'0px 0px -28% 0px'}):null;function watchTitles(root=document){root.querySelectorAll('h1,.work-heading,.about-heading,.contact-intro,.sixpelas h2,.project-detail-heading h2,.detail-player h3,.project-detail-heading .eyebrow').forEach(el=>{if(titleObserver)titleObserver.observe(el);else if(el.matches('.work-heading,.about-heading,.contact-intro')){el.classList.add('is-visible');const heading=el.querySelector('h2');if(heading)heading.classList.add('title-in');if(el.matches('.work-heading'))el.querySelector('.projector-art')?.classList.add('title-in')}else{el.classList.add('title-in');if(el.matches('#seis-pelas h2'))el.closest('.sixpelas')?.classList.add('coin-in')}})}watchTitles();const sixPelasVideo=document.querySelector('#seis-pelas .sixpelas-backdrop video');
 if(sixPelasVideo){
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const videoObserver=('IntersectionObserver'in window)?new IntersectionObserver(entries=>{
