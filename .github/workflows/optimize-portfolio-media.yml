@@ -59,11 +59,6 @@ jobs:
             echo "$name preview: $(du -h "media/previews/$name-hq.mp4" | cut -f1)"
           done
 
-          ffmpeg -y -i "media/Cenizas.mp4" -t 8 \
-            -vf "scale='min(960,iw)':-2" -an \
-            -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p \
-            -movflags +faststart "media/previews/cenizas-hq.mp4"
-          echo "Cenizas preview: $(du -h media/previews/cenizas-hq.mp4 | cut -f1)"
       - name: Optimize Seis Pelas background video
         run: |
           ffmpeg -y -i "media/seis-pelas/Intro Seis Pelas.mp4" \
