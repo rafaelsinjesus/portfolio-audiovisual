@@ -731,15 +731,6 @@
     .coin-link:focus-visible{outline:2px solid #F4C86A}
     .coin-film .coin-frame:hover img,.coin-film .coin-frame:active img{box-shadow:none}
 
-    /* Suso: hoja de sala. Una portada y una retícula exacta */
-    .work .photo-gallery.suso-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 0 12px}
-    .work .photo-gallery.suso-gallery img{width:100%;height:auto;aspect-ratio:3/2;border-radius:0!important;transform:none}
-    .work .photo-gallery.suso-gallery img:first-child{grid-column:1/-1;aspect-ratio:21/9}
-    @media(hover:hover){
-      .work .photo-gallery.suso-gallery:hover img.is-loaded{filter:brightness(.6)}
-      .work .photo-gallery.suso-gallery img.is-loaded:hover{filter:none;box-shadow:inset 0 0 0 1px #FAF0E6,0 0 0 1px #FAF0E6}
-    }
-
     /* Sfera con Sfera: álbum de un viaje hecho con prisas */
     .work .photo-gallery.sfera-gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;align-items:center;padding:40px 1% 60px}
     .work .photo-gallery.sfera-gallery .print{position:relative;margin:0;padding:10px 10px 38px;background:#FFFDF8;box-shadow:0 14px 30px rgba(5,9,38,.45);transform:rotate(var(--r));cursor:zoom-in;opacity:0;transition:opacity .5s ease,transform .7s cubic-bezier(.2,1.4,.35,1),box-shadow .4s ease}
@@ -761,8 +752,6 @@
     .sfera-gallery .print:nth-child(11){grid-column:4/8;--r:7deg;margin:-26px -6px 0!important;z-index:3;--tape:55%;--tr:18deg}
     .sfera-gallery .print:nth-child(12){grid-column:8/13;--r:-4deg;margin:10px -6px 0!important;z-index:4}
     @media(max-width:700px){
-      .work .photo-gallery.suso-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-      .work .photo-gallery.suso-gallery img:first-child{aspect-ratio:3/2}
       .work .photo-gallery.sfera-gallery{padding:30px 2px 40px}
       .work .photo-gallery.sfera-gallery .print{padding:5px 5px 24px}
       .work .photo-gallery.sfera-gallery .print:before{width:44px;height:15px;top:-7px}
@@ -823,6 +812,45 @@
       .work .photo-gallery.sfera-gallery{padding:30px 18px 40px}
       .work .photo-gallery.sfera-gallery .print{min-width:0}
       .sfera-gallery .print:nth-child(n){margin-left:0!important;margin-right:0!important}
+    }
+    /* Margen para que nada se corte al pasar el ratón */
+    .work .photo-gallery.sfera-gallery{padding:56px 48px 76px}
+    @media(max-width:700px){.work .photo-gallery.sfera-gallery{padding:30px 18px 40px}}
+
+    /* Suso: concierto. Filas que respiran, número de tema y foco dorado */
+    .work .photo-gallery.suso-gallery{display:block;padding:22px 16px 30px}
+    .suso-gallery .set-row{display:flex;align-items:flex-start;gap:14px;margin:0 auto 34px}
+    .suso-gallery .set-row:nth-child(1){width:82%}
+    .suso-gallery .set-row:nth-child(3){width:80%;margin-left:0}
+    .suso-gallery .set-row:nth-child(5){width:86%;margin-right:0}
+    .suso-gallery .set-row:nth-child(8){width:72%}
+    .suso-gallery .shot{position:relative;flex:1 1 0;min-width:0;margin:0}
+    .suso-gallery .set-row:nth-child(2) .shot:nth-child(2),.suso-gallery .set-row:nth-child(6) .shot:nth-child(2){flex-grow:1.7}
+    .suso-gallery .set-row:nth-child(3) .shot:nth-child(2),.suso-gallery .set-row:nth-child(5) .shot:nth-child(1){margin-top:28px}
+    .suso-gallery .set-row:nth-child(4) .shot:nth-child(even),.suso-gallery .set-row:nth-child(7) .shot:nth-child(odd){margin-top:20px}
+    .suso-gallery .shot:after{content:attr(data-n);display:block;margin-top:7px;color:#F4C86A;font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.16em}
+    .work .photo-gallery.suso-gallery .shot img{width:100%;height:auto;aspect-ratio:3/2;border-radius:3px!important;transform:none}
+    .work .photo-gallery.suso-gallery .shot img.is-loaded{filter:brightness(.95);transition:opacity .6s ease,filter .35s ease,box-shadow .35s ease}
+    .work .photo-gallery.suso-gallery .shot img.is-loaded:focus-visible{filter:none;box-shadow:0 0 0 2px #F4C86A,0 0 26px rgba(244,200,106,.6)}
+    @media(hover:hover){.work .photo-gallery.suso-gallery .shot img.is-loaded:hover{filter:brightness(1.2);box-shadow:0 0 0 2px #F4C86A,0 0 26px rgba(244,200,106,.6)}}
+    @media(max-width:700px){
+      .work .photo-gallery.suso-gallery{padding:18px 8px 24px}
+      .suso-gallery .set-row{flex-wrap:wrap;gap:8px;margin-bottom:20px}
+      .suso-gallery .set-row:nth-child(n){width:100%}
+      .suso-gallery .set-row:nth-child(3){width:90%;margin-left:0}
+      .suso-gallery .set-row:nth-child(5){width:90%;margin-right:0}
+      .suso-gallery .set-row .shot:nth-child(n){flex:1 1 40%;margin-top:0}
+      .suso-gallery .set-row:nth-child(2) .shot:nth-child(1),.suso-gallery .set-row:nth-child(6) .shot:nth-child(1){flex-basis:100%}
+    }
+
+    /* Carrete de Seis Pelas: se ilumina en dorado, como el de arriba */
+    .coin-window{transition:box-shadow .35s ease,background .35s ease}
+    .coin-window img{opacity:.8;transition:filter .35s ease,opacity .35s ease}
+    .coin-film .coin-frame:active .coin-window,.coin-film .coin-frame:focus-within .coin-window{background:radial-gradient(circle,#6B5A3A,#171B45);box-shadow:0 0 0 2px #F4C86A,0 0 18px rgba(244,200,106,.65)}
+    .coin-film .coin-frame:active img,.coin-film .coin-frame:focus-within img{opacity:1;filter:brightness(0) saturate(100%) invert(82%) sepia(45%) saturate(700%) hue-rotate(352deg) brightness(103%)}
+    @media(hover:hover){
+      .coin-film .coin-frame:hover .coin-window{background:radial-gradient(circle,#6B5A3A,#171B45);box-shadow:0 0 0 2px #F4C86A,0 0 18px rgba(244,200,106,.65)}
+      .coin-film .coin-frame:hover img{opacity:1;filter:brightness(0) saturate(100%) invert(82%) sepia(45%) saturate(700%) hue-rotate(352deg) brightness(103%)}
     }
 </style>
 </head>
@@ -1098,6 +1126,20 @@
       const videoProject=!!p.scenes||p.type==='Video';
       content+='<div class="project-detail-footer"><button class="project-detail-close'+(videoProject?' is-video-close':'')+'" type="button" aria-label="'+(videoProject?'Cerrar vídeo y volver a los proyectos':'Cerrar proyecto y volver a la lista')+'" title="'+(videoProject?'Cerrar vídeo':'Volver a los proyectos')+'">'+(videoProject?'<svg class="ui-icon ui-icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.500C10 9.500 13.500 14 18.500 18M18 5.500C15 10 10.500 13.500 5.500 18.500"/></svg>':'<svg class="ui-icon ui-icon-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.600 20C11.400 15.500 12.900 10 12 4.500M6 10.500C8.800 9 10.800 6.800 12 4c1.200 3 3.200 5 6.200 6.200"/></svg>')+'</button></div>';
       detailInner.innerHTML=content;
+      // Suso: filas de distinto tamaño, como los momentos de un concierto
+      const show=detailInner.querySelector('.suso-gallery');
+      if(show){
+        const imgs=[...show.querySelectorAll('img')];
+        [1,3,2,4,2,3,4,2].reduce((start,count)=>{
+          const row=document.createElement('div');row.className='set-row';
+          imgs.slice(start,start+count).forEach((img,i)=>{
+            const shot=document.createElement('figure');shot.className='shot';shot.dataset.n=String(start+i+1).padStart(2,'0');
+            shot.appendChild(img);row.appendChild(shot);
+          });
+          if(row.children.length)show.appendChild(row);
+          return start+count;
+        },0);
+      }
       const album=detailInner.querySelector('.sfera-gallery');
       if(album){
         album.querySelectorAll('img').forEach(img=>{
