@@ -710,6 +710,11 @@
       #proyectos .project-arrow-prev{left:calc(50% - 52px)!important}
       #proyectos .project-arrow-next{right:calc(50% - 52px)!important}
     }
+    /* Historias variopintas en móvil: el bolígrafo no se sale por la derecha */
+    @media(max-width:520px){
+      .about-title-line h2{flex:0 1 auto;min-width:0;font-size:clamp(28px,8.6vw,38px)}
+      .about-title-line .about-pen{width:44px}
+    }
 </style>
 </head>
 <body>
