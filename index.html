@@ -705,8 +705,8 @@
     .coin-film .coin-frame:hover img,.coin-film .coin-frame:active img{filter:brightness(0) saturate(100%) invert(94%) sepia(8%) saturate(340%) hue-rotate(326deg) brightness(105%) contrast(98%);box-shadow:none}
     /* Galerías: mosaico justificado, limpio y sin recortes */
     .work .photo-gallery{display:flex;flex-wrap:wrap;align-items:flex-start;padding:8px 0 12px}
-    .work .photo-gallery img{display:block;flex:none;margin:0;object-fit:cover;border-radius:3px!important;background:#29346F;cursor:zoom-in;opacity:0;filter:blur(10px);transform:translateY(14px);transition:opacity .7s ease,filter .7s ease,transform .7s cubic-bezier(.16,1,.3,1),box-shadow .35s ease}
-    .work .photo-gallery img.is-loaded{opacity:1;filter:blur(0);transform:none}
+    .work .photo-gallery img{display:block;flex:none;margin:0;object-fit:cover;border-radius:3px!important;background:#29346F;cursor:zoom-in;opacity:0;transform:translateY(14px);transition:opacity .7s ease,filter .7s ease,transform .7s cubic-bezier(.16,1,.3,1),box-shadow .35s ease}
+    .work .photo-gallery img.is-loaded{opacity:1;transform:none}
     @media(hover:hover){
       .work .photo-gallery:hover img.is-loaded{filter:brightness(.66) saturate(.8)}
       .work .photo-gallery img.is-loaded:hover{filter:none;box-shadow:0 0 0 2px #FAF0E6,0 16px 36px rgba(5,9,38,.45)}
@@ -742,8 +742,8 @@
 
     /* Sfera con Sfera: álbum de un viaje hecho con prisas */
     .work .photo-gallery.sfera-gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;align-items:center;padding:40px 1% 60px}
-    .work .photo-gallery.sfera-gallery .print{position:relative;margin:0;padding:10px 10px 38px;background:#FFFDF8;box-shadow:0 14px 30px rgba(5,9,38,.45);transform:rotate(var(--r));cursor:zoom-in;opacity:0;filter:blur(14px);transition:opacity .6s ease,filter .6s ease,transform .7s cubic-bezier(.2,1.4,.35,1),box-shadow .4s ease}
-    .work .photo-gallery.sfera-gallery .print.is-in{opacity:1;filter:none}
+    .work .photo-gallery.sfera-gallery .print{position:relative;margin:0;padding:10px 10px 38px;background:#FFFDF8;box-shadow:0 14px 30px rgba(5,9,38,.45);transform:rotate(var(--r));cursor:zoom-in;opacity:0;transition:opacity .5s ease,transform .7s cubic-bezier(.2,1.4,.35,1),box-shadow .4s ease}
+    .work .photo-gallery.sfera-gallery .print.is-in{opacity:1}
     .work .photo-gallery.sfera-gallery .print:not(.is-in){transform:translateY(-60px) rotate(calc(var(--r) * 4)) scale(1.12)}
     .work .photo-gallery.sfera-gallery .print img{display:block;width:100%;height:auto;aspect-ratio:4/3;margin:0;opacity:1;filter:none;transform:none;border-radius:0!important;box-shadow:none}
     .work .photo-gallery.sfera-gallery .print:before{content:"";position:absolute;z-index:1;top:-11px;left:var(--tape,38%);width:78px;height:24px;background:rgba(244,200,106,.72);transform:rotate(var(--tr,-4deg))}
@@ -782,15 +782,15 @@
       .sfera-gallery .print:nth-child(12){grid-column:2/12;margin:4px -3px 0!important}
     }
 
-    /* Transiciones más largas, continuas y con desenfoque visible */
-    .photo-viewer .photo-enter-next,.photo-viewer .photo-exit-next,.photo-viewer .photo-enter-prev,.photo-viewer .photo-exit-prev{animation-duration:1s;animation-timing-function:cubic-bezier(.45,0,.15,1)}
-    @keyframes photo-enter-next{0%{opacity:0;filter:blur(36px);transform:translate(-36%,-50%) scale(1.06)}55%{opacity:.85;filter:blur(14px)}100%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
-    @keyframes photo-exit-next{0%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}45%{opacity:.75;filter:blur(22px)}100%{opacity:0;filter:blur(36px);transform:translate(-64%,-50%) scale(.94)}}
-    @keyframes photo-enter-prev{0%{opacity:0;filter:blur(36px);transform:translate(-64%,-50%) scale(1.06)}55%{opacity:.85;filter:blur(14px)}100%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
-    @keyframes photo-exit-prev{0%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}45%{opacity:.75;filter:blur(22px)}100%{opacity:0;filter:blur(36px);transform:translate(-36%,-50%) scale(.94)}}
+    /* Transiciones fluidas, sin difuminado: las fotos se deslizan como en el carrete del móvil */
+    .photo-viewer .photo-enter-next,.photo-viewer .photo-exit-next,.photo-viewer .photo-enter-prev,.photo-viewer .photo-exit-prev{animation-duration:.6s;animation-timing-function:cubic-bezier(.32,.72,0,1);filter:none}
+    @keyframes photo-enter-next{from{opacity:1;transform:translate(calc(-50% + 100vw),-50%)}to{opacity:1;transform:translate(-50%,-50%)}}
+    @keyframes photo-exit-next{from{opacity:1;transform:translate(-50%,-50%)}to{opacity:1;transform:translate(calc(-50% - 100vw),-50%)}}
+    @keyframes photo-enter-prev{from{opacity:1;transform:translate(calc(-50% - 100vw),-50%)}to{opacity:1;transform:translate(-50%,-50%)}}
+    @keyframes photo-exit-prev{from{opacity:1;transform:translate(-50%,-50%)}to{opacity:1;transform:translate(calc(-50% + 100vw),-50%)}}
     @media(prefers-reduced-motion:reduce){.work .photo-gallery.sfera-gallery .print{opacity:1;filter:none;transition:none}}
     /* Negativos de Seis Pelas: ventana redondeada, color plano */
-    .coin-window{background:#2B3679;border-radius:4px}
+    .coin-window{background:radial-gradient(circle,#34418F,#10152F);border-radius:4px}
     /* Botones e iconos: una sola familia en toda la web */
     :is(#proyectos .project-arrow,.photo-viewer .photo-nav,.photo-viewer .photo-viewer-close,.lightbox>.close,#proyectos .project-detail-close,.detail-back){border:1.5px solid rgba(250,240,230,.6)!important;border-radius:999px!important;background:rgba(16,21,47,.3)!important;color:#FAF0E6!important;box-shadow:none!important;transition:background .25s ease,color .25s ease,border-color .25s ease!important}
     :is(#proyectos .project-arrow,.photo-viewer .photo-nav,.photo-viewer .photo-viewer-close,.lightbox>.close,#proyectos .project-detail-close,.detail-back):hover,:is(#proyectos .project-arrow,.photo-viewer .photo-nav,.photo-viewer .photo-viewer-close,.lightbox>.close,#proyectos .project-detail-close,.detail-back):focus-visible{background:#FAF0E6!important;border-color:#FAF0E6!important;color:#1B2781!important}
@@ -804,6 +804,28 @@
     .footer .footer-top-button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 0 0 0;border:0!important;background:none!important;color:#FAF0E6}
     .footer .footer-top-button svg{box-sizing:border-box;width:44px!important;height:44px!important;flex:0 0 44px!important;padding:11px;border:1.5px solid rgba(250,240,230,.6);border-radius:999px;transition:background .25s ease,color .25s ease,transform .3s ease}
     .footer .footer-top-button:hover svg,.footer .footer-top-button:focus-visible svg{background:#FAF0E6;color:#1B2781;transform:translateY(-3px)}
+    /* Botones como pegatinas: amarillo del proyector, trazo a mano y sombra dura */
+    :is(#proyectos .project-arrow,.photo-viewer .photo-nav,.photo-viewer .photo-viewer-close,.lightbox>.close,#proyectos .project-detail-close,.detail-back){background:#F4C86A!important;color:#1B2781!important;border:2px solid #10152F!important;border-radius:52% 48% 50% 50%/48% 52% 48% 52%!important;box-shadow:3px 4px 0 #10152F!important;rotate:-5deg;transition:rotate .3s cubic-bezier(.2,1.6,.4,1),scale .2s ease,box-shadow .2s ease,background .2s ease!important}
+    #proyectos .project-arrow-next,.photo-viewer .photo-nav.next{rotate:5deg}
+    :is(#proyectos .project-arrow,.photo-viewer .photo-nav,.photo-viewer .photo-viewer-close,.lightbox>.close,#proyectos .project-detail-close,.detail-back):hover,:is(#proyectos .project-arrow,.photo-viewer .photo-nav,.photo-viewer .photo-viewer-close,.lightbox>.close,#proyectos .project-detail-close,.detail-back):focus-visible{background:#FAF0E6!important;border-color:#10152F!important;color:#1B2781!important;rotate:0deg;scale:1.08}
+    :is(#proyectos .project-arrow,.photo-viewer .photo-nav,.photo-viewer .photo-viewer-close,.lightbox>.close,#proyectos .project-detail-close,.detail-back):active{scale:.94;box-shadow:0 1px 0 #10152F!important}
+    :is(#proyectos .project-arrow,.photo-viewer .photo-nav,.photo-viewer .photo-viewer-close,.lightbox>.close,#proyectos .project-detail-close,.detail-back) svg,:is(#proyectos .project-arrow,.photo-viewer .photo-nav,.photo-viewer .photo-viewer-close,.lightbox>.close,#proyectos .project-detail-close,.detail-back) svg path,.footer-top-button svg{stroke-width:2.4}
+    .detail-back{border-radius:16px 11px 18px 10px/11px 17px 12px 18px!important;rotate:-2deg;font-weight:700}
+    :is(.photo-viewer .photo-viewer-close,.lightbox>.close,#proyectos .project-detail-close):hover svg{transform:rotate(90deg)}
+    .footer .footer-top-button svg{background:#F4C86A;color:#1B2781;border:2px solid #10152F;box-shadow:3px 4px 0 #10152F;rotate:-5deg}
+    .footer .footer-top-button:hover svg,.footer .footer-top-button:focus-visible svg{background:#FAF0E6;rotate:0deg}
+
+    /* Móvil: sin el cuadro azul al tocar */
+    html{-webkit-tap-highlight-color:transparent}
+    button,.film,.coin-link,.photo-gallery,.photo-viewer,.footer-top-button{-webkit-user-select:none;user-select:none}
+    button:focus:not(:focus-visible),a:focus:not(:focus-visible),.photo-gallery img:focus:not(:focus-visible){outline:none}
+
+    /* Álbum de Roma en móvil: con margen para que las copias giradas no se corten */
+    @media(max-width:700px){
+      .work .photo-gallery.sfera-gallery{padding:30px 18px 40px}
+      .work .photo-gallery.sfera-gallery .print{min-width:0}
+      .sfera-gallery .print:nth-child(n){margin-left:0!important;margin-right:0!important}
+    }
 </style>
 </head>
 <body>
@@ -820,7 +842,7 @@
     <section class="work wrap" id="proyectos">
       <div class="section-head"><div class="work-heading"><div class="eyebrow">Una selección a medida... de lo que se salva, claro.</div><h2>Proyectando <em>mi trabajo</em></h2><div class="projector-side"><div class="projector-art" aria-hidden="true"><svg viewBox="0 0 280 150" role="presentation"><defs><linearGradient id="projector-light" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4C86A" stop-opacity=".95"/><stop offset="1" stop-color="#F4C86A" stop-opacity="0"/></linearGradient><radialGradient id="projector-glow"><stop offset="0" stop-color="#FFFBE8"/><stop offset=".42" stop-color="#F4C86A" stop-opacity=".95"/><stop offset="1" stop-color="#F4C86A" stop-opacity="0"/></radialGradient><filter id="projector-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#10152F" flood-opacity=".35"/></filter></defs><path class="projector-beam" d="M190 78 L278 22 L278 130 L190 84Z" fill="url(#projector-light)"/><circle class="projector-glow" cx="190" cy="81" r="9" fill="url(#projector-glow)"/><g filter="url(#projector-shadow)"><g class="projector-reel projector-reel-left" fill="#F4C86A" stroke="#1B2781" stroke-width="5"><circle cx="92" cy="42" r="27"/><path d="M92 15v54M65 42h54M73 23l38 38M111 23 73 61" fill="none"/></g><g class="projector-reel projector-reel-right" fill="#F4C86A" stroke="#1B2781" stroke-width="5"><circle cx="151" cy="42" r="27"/><path d="M151 15v54M124 42h54M132 23l38 38M170 23l-38 38" fill="none"/></g><g fill="#F4C86A" stroke="#1B2781" stroke-width="5" stroke-linejoin="round"><circle cx="92" cy="42" r="5"/><circle cx="151" cy="42" r="5"/><path d="M77 66h88a12 12 0 0 1 12 12v23a12 12 0 0 1-12 12H77a12 12 0 0 1-12-12V78a12 12 0 0 1 12-12Z"/><path d="M171 75h19v12h-19z"/><path d="M101 113h35l8 16H93z"/></g><g fill="#1B2781"><circle cx="82" cy="86" r="5"/><circle cx="98" cy="86" r="5"/><circle cx="114" cy="86" r="5"/><circle cx="130" cy="86" r="5"/><circle cx="146" cy="86" r="5"/></g><path d="M104 130h30" stroke="#1B2781" stroke-width="5" stroke-linecap="round"/></g></svg></div></div></div></div>
       <div class="project-tools"><div class="filters" aria-label="Filtrar proyectos"><button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Video">Vídeo</button><button class="filter" data-filter="Fotografía">Fotografía</button><button class="filter" data-filter="Otros">Otros</button></div><div class="count mono" id="project-count">— proyectos</div></div>
-      <div class="project-carousel" id="project-carousel"><button class="project-arrow project-arrow-prev" type="button" aria-label="Proyecto anterior"><svg class="ui-icon ui-icon-left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="grid" id="project-grid" aria-live="polite"></div><button class="project-arrow project-arrow-next" type="button" aria-label="Proyecto siguiente"><svg class="ui-icon ui-icon-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <div class="project-carousel" id="project-carousel"><button class="project-arrow project-arrow-prev" type="button" aria-label="Proyecto anterior"><svg class="ui-icon ui-icon-left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12.6C15.5 11.4 10 12.9 4.5 12M10.5 6C9 8.800 6.800 10.800 4 12c3 1.200 5 3.200 6.200 6.200"/></svg></button><div class="grid" id="project-grid" aria-live="polite"></div><button class="project-arrow project-arrow-next" type="button" aria-label="Proyecto siguiente"><svg class="ui-icon ui-icon-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11.4C8.500 12.600 14 11.100 19.500 12M13.500 6c1.500 2.800 3.700 4.800 6.500 6-3 1.200-5 3.200-6.200 6.200"/></svg></button></div>
       <div class="project-detail" id="project-detail" aria-live="polite"><div class="project-detail-shell"><div class="project-detail-inner" id="project-detail-inner"></div></div></div>
       <p class="empty-note" hidden>No hay proyectos en esta categoría todavía.</p>
     </section>
@@ -838,8 +860,8 @@
 <a class="contact-row youtube-link" href="https://www.youtube.com/@rafaelsinjesus" target="_blank" rel="noopener noreferrer"><span class="contact-platform"><span class="contact-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></span><strong>YouTube</strong></span><span class="contact-handle">@rafaelsinjesus</span></a>
     </div></section>
   </main>
-  <footer class="footer wrap"><span class="footer-credit">© <span id="year"></span> Rafael Jesús Fernández Sánchez</span><a class="footer-top-button" href="#top">Volver arriba <svg class="ui-icon ui-icon-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></footer>
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada"><button class="close" aria-label="Cerrar"><svg class="ui-icon ui-icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button><div class="lightbox-content" id="lightbox-content"></div><div class="photo-viewer" id="photo-viewer" role="dialog" aria-modal="true" aria-label="Fotografía ampliada" aria-hidden="true"><button class="photo-viewer-close" aria-label="Volver a la galería"><svg class="ui-icon ui-icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button><button class="photo-nav prev" aria-label="Foto anterior"><svg class="ui-icon ui-icon-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><img id="photo-viewer-image" alt=""><span class="photo-viewer-count" id="photo-viewer-count"></span><button class="photo-nav next" aria-label="Foto siguiente"><svg class="ui-icon ui-icon-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+  <footer class="footer wrap"><span class="footer-credit">© <span id="year"></span> Rafael Jesús Fernández Sánchez</span><a class="footer-top-button" href="#top">Volver arriba <svg class="ui-icon ui-icon-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.600 20C11.400 15.500 12.900 10 12 4.500M6 10.500C8.800 9 10.800 6.800 12 4c1.200 3 3.200 5 6.200 6.200"/></svg></a></footer>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada"><button class="close" aria-label="Cerrar"><svg class="ui-icon ui-icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.500C10 9.500 13.500 14 18.500 18M18 5.500C15 10 10.500 13.500 5.500 18.500"/></svg></button><div class="lightbox-content" id="lightbox-content"></div><div class="photo-viewer" id="photo-viewer" role="dialog" aria-modal="true" aria-label="Fotografía ampliada" aria-hidden="true"><button class="photo-viewer-close" aria-label="Volver a la galería"><svg class="ui-icon ui-icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.500C10 9.500 13.500 14 18.500 18M18 5.500C15 10 10.500 13.500 5.500 18.500"/></svg></button><button class="photo-nav prev" aria-label="Foto anterior"><svg class="ui-icon ui-icon-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12.6C15.5 11.4 10 12.9 4.5 12M10.5 6C9 8.800 6.800 10.800 4 12c3 1.200 5 3.200 6.200 6.200"/></svg></button><img id="photo-viewer-image" alt=""><span class="photo-viewer-count" id="photo-viewer-count"></span><button class="photo-nav next" aria-label="Foto siguiente"><svg class="ui-icon ui-icon-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.4C8.500 12.600 14 11.100 19.500 12M13.500 6c1.500 2.800 3.700 4.800 6.500 6-3 1.200-5 3.200-6.200 6.200"/></svg></button></div></div>
   <script>
     // Añade tus trabajos aquí. Usa archivos en una carpeta "media" junto a este HTML.
     // Imagen: { title: '...', type: 'Fotografía', year: '2026', src: 'media/foto.jpg' }
@@ -1007,9 +1029,9 @@
       current.classList.add('project-ghost');
       current.style.cssText='position:absolute;left:'+(from.left-box.left)+'px;top:'+(from.top-box.top)+'px;width:'+from.width+'px;pointer-events:none';
       stage.appendChild(current);
-      const incoming=grid.querySelector('.project'),timing={duration:1050,easing:'cubic-bezier(.45,0,.15,1)',fill:'both'};
-      current.animate([{opacity:1,transform:'translateX(0) scale(1)',filter:'blur(0)'},{opacity:0,transform:'translateX('+(-direction*22)+'%) scale(.92)',filter:'blur(30px)'}],timing);
-      const enter=incoming.animate([{opacity:0,transform:'translateX('+(direction*28)+'%) scale(.94)',filter:'blur(30px)'},{opacity:1,transform:'translateX(0) scale(1)',filter:'blur(0)'}],timing);
+      const incoming=grid.querySelector('.project'),timing={duration:650,easing:'cubic-bezier(.32,.72,0,1)',fill:'both'};
+      current.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX('+(-direction*100)+'%)'}],timing);
+      const enter=incoming.animate([{opacity:0,transform:'translateX('+(direction*100)+'%)'},{opacity:1,transform:'translateX(0)'}],timing);
       enter.onfinish=()=>{current.remove();enter.cancel();grid.classList.remove('is-transitioning')};
     }
     function closeProjectDetail(returnToProjects=false){
@@ -1076,7 +1098,7 @@
         }
       }else{return}
       const videoProject=!!p.scenes||p.type==='Video';
-      content+='<div class="project-detail-footer"><button class="project-detail-close'+(videoProject?' is-video-close':'')+'" type="button" aria-label="'+(videoProject?'Cerrar vídeo y volver a los proyectos':'Cerrar proyecto y volver a la lista')+'" title="'+(videoProject?'Cerrar vídeo':'Volver a los proyectos')+'">'+(videoProject?'<svg class="ui-icon ui-icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>':'<svg class="ui-icon ui-icon-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>')+'</button></div>';
+      content+='<div class="project-detail-footer"><button class="project-detail-close'+(videoProject?' is-video-close':'')+'" type="button" aria-label="'+(videoProject?'Cerrar vídeo y volver a los proyectos':'Cerrar proyecto y volver a la lista')+'" title="'+(videoProject?'Cerrar vídeo':'Volver a los proyectos')+'">'+(videoProject?'<svg class="ui-icon ui-icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.500C10 9.500 13.500 14 18.500 18M18 5.500C15 10 10.500 13.500 5.500 18.500"/></svg>':'<svg class="ui-icon ui-icon-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.600 20C11.400 15.500 12.900 10 12 4.500M6 10.500C8.800 9 10.800 6.800 12 4c1.200 3 3.200 5 6.200 6.200"/></svg>')+'</button></div>';
       detailInner.innerHTML=content;
       const album=detailInner.querySelector('.sfera-gallery');
       if(album){
@@ -1135,7 +1157,7 @@
     }
     function showShort(scene,project){
       detailCloseToken++;
-      detailInner.innerHTML='<div class="project-detail-head"><div class="project-detail-heading"><span class="eyebrow">Prácticas de Narrativas</span><h2>'+project.title+'</h2></div></div><div class="detail-player"><button class="detail-back" type="button"><svg class="ui-icon ui-icon-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Volver a las escenas</button><h3>'+scene.title+'</h3>'+(scene.roles?'<p class="project-meta">'+scene.roles+'</p>':'')+'<div class="detail-youtube-player"><iframe src="https://www.youtube-nocookie.com/embed/'+scene.youtubeId+'?rel=0" title="'+scene.title+' · Prácticas de Narrativas" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div><div class="project-detail-footer"><button class="project-detail-close" type="button" aria-label="Cerrar proyecto y volver a la lista" title="Volver a los proyectos"><svg class="ui-icon ui-icon-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>';
+      detailInner.innerHTML='<div class="project-detail-head"><div class="project-detail-heading"><span class="eyebrow">Prácticas de Narrativas</span><h2>'+project.title+'</h2></div></div><div class="detail-player"><button class="detail-back" type="button"><svg class="ui-icon ui-icon-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12.6C15.5 11.4 10 12.9 4.5 12M10.5 6C9 8.800 6.800 10.800 4 12c3 1.200 5 3.200 6.200 6.200"/></svg> Volver a las escenas</button><h3>'+scene.title+'</h3>'+(scene.roles?'<p class="project-meta">'+scene.roles+'</p>':'')+'<div class="detail-youtube-player"><iframe src="https://www.youtube-nocookie.com/embed/'+scene.youtubeId+'?rel=0" title="'+scene.title+' · Prácticas de Narrativas" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div><div class="project-detail-footer"><button class="project-detail-close" type="button" aria-label="Cerrar proyecto y volver a la lista" title="Volver a los proyectos"><svg class="ui-icon ui-icon-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.600 20C11.400 15.500 12.900 10 12 4.500M6 10.500C8.800 9 10.800 6.800 12 4c1.200 3 3.200 5 6.200 6.200"/></svg></button></div>';
       watchTitles(detailInner);
       detail.querySelector('.project-detail-close').addEventListener('click',closeProjectDetail);
       detail.querySelector('.detail-back').addEventListener('click',()=>openProject(project,false,true));
