@@ -1477,16 +1477,18 @@ function fxTone(freq,start,length,volume,type){
 const fxCoin=()=>{fxTone(1975,0,.45,.12,'sine');fxTone(2637,.07,.6,.1,'sine')};
 
 const fxSounds={
-  '.projector-art':new Audio('media/sonidos/proyector.mp4'),
-  '.idea-bulb':new Audio('media/sonidos/bombilla.mp4'),
-  '.about-pen':new Audio('media/sonidos/boli%201.mp4')
+  '.projector-art':new Audio('media/sonidos/proyector.mp4?v=20261231-2'),
+  '.idea-bulb':new Audio('media/sonidos/bombilla.mp4?v=20261231-2'),
+  '.about-pen':new Audio('media/sonidos/boli%201.mp4?v=20261231-2')
 };
 Object.values(fxSounds).forEach(audio=>{audio.preload='auto';audio.volume=.75});
 function fxPlay(el){
   const audio=Object.entries(fxSounds).find(([selector])=>el.matches(selector))?.[1];
   if(!audio)return;
-  audio.pause();audio.currentTime=0;
-  const playback=audio.play();if(playback?.catch)playback.catch(()=>{});
+  audio.pause();
+  try{audio.currentTime=0}catch(error){}
+  const playback=audio.play();
+  if(playback?.catch)playback.catch(error=>console.warn('No se pudo reproducir el sonido:',error));
 }
 const fxMoves=matchMedia('(prefers-reduced-motion:no-preference)');
 function fxButton(el,action){
