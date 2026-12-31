@@ -928,7 +928,7 @@
 
     /* Detalles que se pueden pulsar */
     .doodle,#seis-pelas .sixpelas-mark{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-    .doodle:focus-visible,.sixpelas-mark:focus-visible{outline:2px dashed #F4C86A;outline-offset:8px;border-radius:12px}
+    .doodle:focus:not(:focus-visible),.sixpelas-mark:focus:not(:focus-visible){outline:none}.doodle:focus-visible,.sixpelas-mark:focus-visible{outline:2px dashed #F4C86A;outline-offset:8px;border-radius:12px}
     .projector-art.off .projector-beam,.projector-art.off .projector-glow{opacity:0!important}
     .projector-art.off .projector-reel{animation-play-state:paused!important}
     .idea-bulb.off .bulb-glow,.idea-bulb.off .bulb-rays{opacity:0!important}
