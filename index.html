@@ -960,82 +960,56 @@
     #proyectos .media-hint{background:#F4C86A;color:#1B2781}
     #proyectos .media:hover .media-hint,#proyectos .media:focus-visible .media-hint{background:#FAF0E6;color:#1B2781}
 
-    /* Sistema cromático unificado para los controles principales */
-    .nav .contact-link,
-    .filter,
+
+
+    /* Paleta unificada de los controles principales */
+    .nav a.contact-link,
+    #proyectos .project-tools .filter,
     #proyectos .project-arrow,
-    #proyectos .media-hint,
-    .contact-row .copy-phone,
-    .contact-row .call-phone{
+    #proyectos .media-hint{
       background:#F4C86A!important;
       color:#10152F!important;
       border-color:#10152F!important;
     }
-    .nav .contact-link:hover,.nav .contact-link:focus-visible,
-    .filter:hover,.filter:focus-visible,
-    #proyectos .project-arrow:hover,#proyectos .project-arrow:focus-visible,
-    #proyectos .media:hover .media-hint,#proyectos .media:focus-visible .media-hint,
-    .contact-row .copy-phone:hover,.contact-row .copy-phone:focus-visible,
-    .contact-row .call-phone:hover,.contact-row .call-phone:focus-visible{
+    .nav a.contact-link:hover,
+    .nav a.contact-link:focus-visible,
+    #proyectos .project-tools .filter:hover,
+    #proyectos .project-tools .filter:focus-visible,
+    #proyectos .project-tools .filter.active,
+    #proyectos .project-arrow:hover:not(:disabled),
+    #proyectos .project-arrow:focus-visible,
+    #proyectos .media:hover .media-hint,
+    #proyectos .media:focus-visible .media-hint{
       background:#FAF0E6!important;
-      color:#1B2781!important;
+      color:#10152F!important;
       border-color:#10152F!important;
     }
-    .filter.active{background:#F4C86A!important;color:#10152F!important;border-color:#10152F!important}
-    .filter.active:hover,.filter.active:focus-visible{background:#FAF0E6!important;color:#1B2781!important}
-    #proyectos .project-arrow:active,.contact-row .copy-phone:active,.contact-row .call-phone:active{background:#FAF0E6!important;color:#1B2781!important}
-    .nav .contact-link:focus-visible,.filter:focus-visible,#proyectos .project-arrow:focus-visible,
-    #proyectos .media-hint:focus-visible,.contact-row .copy-phone:focus-visible,.contact-row .call-phone:focus-visible{
-      outline:2px solid #1B2781!important;outline-offset:3px!important;
+    #proyectos .project-arrow:active,
+    #proyectos .project-tools .filter:active,
+    .nav a.contact-link:active{
+      background:#FAF0E6!important;
+      color:#10152F!important;
+    }
+    .nav a.contact-link:focus-visible,
+    #proyectos .project-tools .filter:focus-visible,
+    #proyectos .project-arrow:focus-visible{
+      outline:2px solid #10152F!important;
+      outline-offset:3px!important;
     }
 
-    /* El teléfono se muestra siempre; copiar y llamar son acciones diferenciadas */
-    .contact-row .call-phone{
-      display:inline-flex;align-items:center;justify-content:center;min-height:40px;
-      padding:0 15px;border:1px solid #10152F;border-radius:3px;
-      font:700 12px/1 var(--sans);white-space:nowrap;
-      transition:background .2s,color .2s,transform .2s;
+    /* El trazo se dibuja y se borra progresivamente al pulsar el bolígrafo */
+    .about-pen.off .pen-scribble{
+      opacity:1!important;
+      stroke-dashoffset:1!important;
+      animation:scribble-erase .7s ease-out forwards!important;
     }
-    .contact-row .call-phone:hover{transform:translateY(-2px)}
-    @media(max-width:800px){
-      .contact-list>.contact-row.copy-phone-row{display:flex!important}
-      .contact-row.copy-phone-row .contact-platform{min-width:0}
-      .contact-row.copy-phone-row .contact-row-end{gap:9px;min-width:0}
-      .contact-row.copy-phone-row .contact-handle{font-size:12px;max-width:none;white-space:nowrap}
-      .contact-row.copy-phone-row .copy-phone{display:none!important}
-      .contact-row.copy-phone-row .call-phone{min-height:36px;padding:0 12px}
-      .contact-list>.contact-row.phone-mobile{display:none!important}
+    .about-pen:not(.off) .pen-scribble{
+      animation:scribble 1s ease-out forwards;
     }
-    @media(max-width:390px){
-      .contact-row.copy-phone-row .contact-platform{gap:7px}
-      .contact-row.copy-phone-row .contact-platform strong{font-size:13px}
-      .contact-row.copy-phone-row .contact-handle{font-size:11px}
-      .contact-row.copy-phone-row .contact-row-end{gap:7px}
-      .contact-row.copy-phone-row .call-phone{padding:0 9px}
+    @keyframes scribble-erase{
+      0%{stroke-dashoffset:0;opacity:1}
+      100%{stroke-dashoffset:1;opacity:1}
     }
-
-    /* Bolígrafo: restaurar la animación original, ligada a la entrada del título */
-    .pen-scribble{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
-    .about-title-line h2.title-in + .about-pen .pen-scribble{animation:scribble 1s ease-out .7s forwards}
-    @keyframes scribble{0%{stroke-dashoffset:1;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
-    /* Unificación real de los controles: amarillo en reposo, crema al interactuar */
-    .nav a,.nav .contact-link,.filters .filter,#proyectos .project-arrow,
-    #proyectos .media-hint,.contact-row .copy-phone,.contact-row .call-phone{
-      background:#F4C86A!important;color:#10152F!important;border-color:#10152F!important;
-    }
-    .nav a:hover,.nav a:focus-visible,.filters .filter:hover,.filters .filter:focus-visible,
-    #proyectos .project-arrow:hover:not(:disabled),#proyectos .project-arrow:focus-visible,
-    #proyectos .media:hover .media-hint,#proyectos .media:focus-visible .media-hint,
-    .contact-row .copy-phone:hover,.contact-row .copy-phone:focus-visible,
-    .contact-row .call-phone:hover,.contact-row .call-phone:focus-visible{
-      background:#FAF0E6!important;color:#10152F!important;border-color:#10152F!important;
-    }
-    .filters .filter.active{background:#F4C86A!important;color:#10152F!important;border-color:#10152F!important}
-    .filters .filter.active:hover,.filters .filter.active:focus-visible{background:#FAF0E6!important;color:#10152F!important}
-    .nav a:focus-visible,.filters .filter:focus-visible,#proyectos .project-arrow:focus-visible,
-    #proyectos .media:focus-visible .media-hint,.contact-row .copy-phone:focus-visible,
-    .contact-row .call-phone:focus-visible{outline:2px solid #F4C86A!important;outline-offset:3px!important}
-
 </style>
 </head>
 <body>
@@ -1601,7 +1575,10 @@ document.querySelectorAll('.doodle').forEach(el=>fxButton(el,()=>{
   const on=!el.classList.toggle('off');el.setAttribute('aria-pressed',on);fxPlay(el);
   if(!fxMoves.matches)return;
   el.animate([{scale:1},{scale:.84},{scale:1.1},{scale:1}],{duration:320,easing:'ease-out'});
-
+  if(el.matches('.about-pen')){
+    el.querySelector('.pen-clicker').animate([{transform:'translateY(0)'},{transform:'translateY(9px)'},{transform:'translateY(0)'}],{duration:220});
+    if(on)el.querySelector('.pen-scribble').animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:700,easing:'ease-out'});
+  }
 }));
 const fxMark=document.querySelector('.sixpelas-mark');
 fxButton(fxMark,()=>{
