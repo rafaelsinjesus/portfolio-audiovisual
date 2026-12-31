@@ -1014,25 +1014,27 @@
       .contact-row.copy-phone-row .call-phone{padding:0 9px}
     }
 
-    /* El trazo nace en la punta del bolígrafo y avanza con su movimiento */
-    .pen-scribble{stroke-dasharray:1!important;stroke-dashoffset:1;opacity:0}
-    #sobre-mi .about-title-line h2.title-in + .about-pen.is-writing .pen-body{animation:pen-write 850ms cubic-bezier(.45,.02,.2,1) both}
-    #sobre-mi .about-title-line h2.title-in + .about-pen.is-writing .pen-scribble{animation:pen-trail 850ms cubic-bezier(.45,.02,.2,1) both}
-    #sobre-mi .about-title-line h2.title-in + .about-pen.is-writing .pen-clicker,
-    #sobre-mi .about-title-line h2.title-in + .about-pen.is-writing .pen-clicker-highlight{animation:pen-press 220ms ease-in-out both}
-    @keyframes pen-write{
-      0%{transform:translate(0,0) rotate(-5deg)}
-      38%{transform:translate(19px,5px) rotate(4deg)}
-      72%{transform:translate(42px,-1px) rotate(-2deg)}
-      100%{transform:translate(55px,-5px) rotate(1deg)}
+    /* Bolígrafo: restaurar la animación original, ligada a la entrada del título */
+    .pen-scribble{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+    .about-title-line h2.title-in + .about-pen .pen-scribble{animation:scribble 1s ease-out .7s forwards}
+    @keyframes scribble{0%{stroke-dashoffset:1;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+    /* Unificación real de los controles: amarillo en reposo, crema al interactuar */
+    .nav a,.nav .contact-link,.filters .filter,#proyectos .project-arrow,
+    #proyectos .media-hint,.contact-row .copy-phone,.contact-row .call-phone{
+      background:#F4C86A!important;color:#10152F!important;border-color:#10152F!important;
     }
-    @keyframes pen-trail{0%{stroke-dashoffset:1;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
-    @keyframes pen-press{0%,100%{transform:translateY(0)}45%{transform:translateY(6px)}}
-    @media(prefers-reduced-motion:reduce){
-      .about-pen.is-writing .pen-body,.about-pen.is-writing .pen-scribble,
-      .about-pen.is-writing .pen-clicker,.about-pen.is-writing .pen-clicker-highlight{animation:none!important}
-      .about-pen.is-writing .pen-scribble{stroke-dashoffset:0;opacity:1}
+    .nav a:hover,.nav a:focus-visible,.filters .filter:hover,.filters .filter:focus-visible,
+    #proyectos .project-arrow:hover:not(:disabled),#proyectos .project-arrow:focus-visible,
+    #proyectos .media:hover .media-hint,#proyectos .media:focus-visible .media-hint,
+    .contact-row .copy-phone:hover,.contact-row .copy-phone:focus-visible,
+    .contact-row .call-phone:hover,.contact-row .call-phone:focus-visible{
+      background:#FAF0E6!important;color:#10152F!important;border-color:#10152F!important;
     }
+    .filters .filter.active{background:#F4C86A!important;color:#10152F!important;border-color:#10152F!important}
+    .filters .filter.active:hover,.filters .filter.active:focus-visible{background:#FAF0E6!important;color:#10152F!important}
+    .nav a:focus-visible,.filters .filter:focus-visible,#proyectos .project-arrow:focus-visible,
+    #proyectos .media:focus-visible .media-hint,.contact-row .copy-phone:focus-visible,
+    .contact-row .call-phone:focus-visible{outline:2px solid #F4C86A!important;outline-offset:3px!important}
 
 </style>
 </head>
@@ -1599,12 +1601,7 @@ document.querySelectorAll('.doodle').forEach(el=>fxButton(el,()=>{
   const on=!el.classList.toggle('off');el.setAttribute('aria-pressed',on);fxPlay(el);
   if(!fxMoves.matches)return;
   el.animate([{scale:1},{scale:.84},{scale:1.1},{scale:1}],{duration:320,easing:'ease-out'});
-  if(el.matches('.about-pen')){
-    // El bolígrafo recorre la línea y la punta deja el trazo a su paso.
-    el.classList.remove('is-writing');
-    void el.getBoundingClientRect();
-    el.classList.add('is-writing');
-  }
+
 }));
 const fxMark=document.querySelector('.sixpelas-mark');
 fxButton(fxMark,()=>{
