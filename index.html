@@ -852,6 +852,9 @@
       .coin-film .coin-frame:hover .coin-window{background:radial-gradient(circle,#6B5A3A,#171B45);box-shadow:0 0 0 2px #F4C86A,0 0 18px rgba(244,200,106,.65)}
       .coin-film .coin-frame:hover img{opacity:1;filter:brightness(0) saturate(100%) invert(82%) sepia(45%) saturate(700%) hue-rotate(352deg) brightness(103%)}
     }
+    /* El panel solo recorta arriba y abajo (para plegarse), nunca por los lados */
+    #proyectos .project-detail-shell{overflow-x:visible;overflow-y:clip}
+    .detail-back{margin-left:6px}
 </style>
 </head>
 <body>
