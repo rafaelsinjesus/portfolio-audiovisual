@@ -935,6 +935,26 @@
     .about-pen.off .pen-scribble{opacity:0!important}
     .about-pen.off .pen-clicker{translate:0 -6px}
     .pen-clicker{transition:translate .12s ease!important}
+
+    /* Botón de copiar teléfono, como el resto de botones */
+    .contact-row .copy-phone{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:112px;padding:9px 16px;background:#F4C86A!important;color:#10152F!important;border:2px solid #10152F!important;border-radius:16px 11px 18px 10px/11px 17px 12px 18px!important;box-shadow:3px 4px 0 #10152F!important;font-weight:700;rotate:-2deg;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:rotate .25s cubic-bezier(.2,1.6,.4,1),scale .2s ease,translate .1s ease,box-shadow .1s ease!important}
+    .contact-row .copy-phone:hover,.contact-row .copy-phone:focus-visible{rotate:2deg;scale:1.07;background:#F4C86A!important;color:#10152F!important}
+    .contact-row .copy-phone:active{translate:3px 4px;box-shadow:0 0 0 #10152F!important}
+    .contact-row .copy-phone.is-copied{background:#FAF0E6!important}
+    .contact-row .copy-phone svg{stroke:currentColor}
+
+    .film{touch-action:pan-y pinch-zoom}
+
+    /* «Ver proyecto»: mismo sistema que el resto de botones, con la flecha centrada */
+    #proyectos .media-hint{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;line-height:1;border:2px solid #10152F;border-radius:16px 11px 18px 10px/11px 17px 12px 18px;box-shadow:3px 4px 0 #10152F;rotate:-2deg;transition:opacity .22s ease,transform .22s ease,rotate .3s cubic-bezier(.2,1.6,.4,1),scale .2s ease,background .2s ease,color .2s ease}
+    #proyectos .media-hint b{display:grid;place-items:center;width:14px;height:14px;line-height:1}
+    #proyectos .media:hover .media-hint,#proyectos .media:focus-visible .media-hint{background:#F4C86A;color:#10152F;rotate:0deg;scale:1.05}
+    @media(max-width:520px){#proyectos .media-hint{left:11px;bottom:12px;min-height:34px;padding:0 12px}}
+
+    /* Copiar teléfono: icono y texto en el mismo eje */
+    .contact-row .copy-phone{height:40px;padding-block:0;line-height:1}
+    .contact-row .copy-phone svg{display:block;flex:none}
+    .contact-row .copy-phone span{display:block;line-height:1}
 </style>
 </head>
 <body>
@@ -944,7 +964,7 @@
   </header>
   <main>
     <section class="hero wrap" id="inicio">
-      <div class="hero-copy"><div class="eyebrow">Portfolio audiovisual</div><h1>Comunicar,<br><em>más difícil</em> que nunca.</h1><p class="intro">Me llamo Rafael Jesús Fernández Sánchez.</p><p class="intro">Para distinguirme un poco: rafaelsinjesus... Estudiando Comunicación y Creación Audiovisual.</p><p class="intro">Intento de creador audiovisual y fotógrafo.</p></div>
+      <div class="hero-copy"><div class="eyebrow">Portfolio audiovisual</div><h1>Comunicar,<br><em>más difícil</em> que nunca.</h1><p class="intro">Me llamo Rafael Jesús Fernández Sánchez.</p><p class="intro">Para distinguirme un poco: rafaelsinjesus... Estudiando Comunicación y Creación Audiovisual.</p><p class="intro">Creativo audiovisual y fotógrafo.</p></div>
       <div class="hero-art hero-photo" aria-label="Retrato del autor"><img src="media/DSC04007.webp" alt="Retrato del autor en una ventana de piedra" fetchpriority="high" decoding="async"></div>
     </section>
     <div class="film" role="group" aria-label="Tira de fotogramas"><div class="film-track"><button type="button" class="film-frame" data-work="Cenizas" aria-label="Abrir Cenizas"><span class="film-num">1A ▸</span><img src="media/carrete/01.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Cenizas</span></button><button type="button" class="film-frame" data-work="Sfera con Sfera" aria-label="Abrir Sfera con Sfera"><span class="film-num">2A ▸</span><img src="media/carrete/02.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Sfera con Sfera</span></button><button type="button" class="film-frame" data-work="En los 90" aria-label="Abrir En los 90"><span class="film-num">3A ▸</span><img src="media/carrete/03.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">En los 90</span></button><button type="button" class="film-frame" data-work="Suso Sánchez · 25 años de música" aria-label="Abrir Suso Sánchez, 25 años de música"><span class="film-num">4A ▸</span><img src="media/carrete/04.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Suso · 25 años</span></button><button type="button" class="film-frame" data-work="Mala leche" aria-label="Abrir Mala leche"><span class="film-num">5A ▸</span><img src="media/carrete/05.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Mala leche</span></button><button type="button" class="film-frame" data-work="Sfera con Sfera" aria-label="Abrir Sfera con Sfera"><span class="film-num">6A ▸</span><img src="media/carrete/06.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Sfera con Sfera</span></button><button type="button" class="film-frame" data-work="Donde hubo fuego" aria-label="Abrir Donde hubo fuego"><span class="film-num">7A ▸</span><img src="media/carrete/07.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Donde hubo fuego</span></button><button type="button" class="film-frame" data-work="Suso Sánchez · 25 años de música" aria-label="Abrir Suso Sánchez, 25 años de música"><span class="film-num">8A ▸</span><img src="media/carrete/08.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Suso · 25 años</span></button><button type="button" class="film-frame" data-work="Ruleta charra" aria-label="Abrir Ruleta charra"><span class="film-num">9A ▸</span><img src="media/carrete/09.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Ruleta charra</span></button><button type="button" class="film-frame" data-work="Sfera con Sfera" aria-label="Abrir Sfera con Sfera"><span class="film-num">10A ▸</span><img src="media/carrete/10.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Sfera con Sfera</span></button><button type="button" class="film-frame" data-work="Varillas II" aria-label="Abrir Varillas II"><span class="film-num">11A ▸</span><img src="media/carrete/11.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Varillas II</span></button><button type="button" class="film-frame" data-work="Suso Sánchez · 25 años de música" aria-label="Abrir Suso Sánchez, 25 años de música"><span class="film-num">12A ▸</span><img src="media/carrete/12.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Suso · 25 años</span></button><button type="button" class="film-frame" data-work="Cenizas" aria-hidden="true" tabindex="-1"><span class="film-num">1A ▸</span><img src="media/carrete/01.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Cenizas</span></button><button type="button" class="film-frame" data-work="Sfera con Sfera" aria-hidden="true" tabindex="-1"><span class="film-num">2A ▸</span><img src="media/carrete/02.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Sfera con Sfera</span></button><button type="button" class="film-frame" data-work="En los 90" aria-hidden="true" tabindex="-1"><span class="film-num">3A ▸</span><img src="media/carrete/03.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">En los 90</span></button><button type="button" class="film-frame" data-work="Suso Sánchez · 25 años de música" aria-hidden="true" tabindex="-1"><span class="film-num">4A ▸</span><img src="media/carrete/04.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Suso · 25 años</span></button><button type="button" class="film-frame" data-work="Mala leche" aria-hidden="true" tabindex="-1"><span class="film-num">5A ▸</span><img src="media/carrete/05.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Mala leche</span></button><button type="button" class="film-frame" data-work="Sfera con Sfera" aria-hidden="true" tabindex="-1"><span class="film-num">6A ▸</span><img src="media/carrete/06.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Sfera con Sfera</span></button><button type="button" class="film-frame" data-work="Donde hubo fuego" aria-hidden="true" tabindex="-1"><span class="film-num">7A ▸</span><img src="media/carrete/07.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Donde hubo fuego</span></button><button type="button" class="film-frame" data-work="Suso Sánchez · 25 años de música" aria-hidden="true" tabindex="-1"><span class="film-num">8A ▸</span><img src="media/carrete/08.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Suso · 25 años</span></button><button type="button" class="film-frame" data-work="Ruleta charra" aria-hidden="true" tabindex="-1"><span class="film-num">9A ▸</span><img src="media/carrete/09.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Ruleta charra</span></button><button type="button" class="film-frame" data-work="Sfera con Sfera" aria-hidden="true" tabindex="-1"><span class="film-num">10A ▸</span><img src="media/carrete/10.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Sfera con Sfera</span></button><button type="button" class="film-frame" data-work="Varillas II" aria-hidden="true" tabindex="-1"><span class="film-num">11A ▸</span><img src="media/carrete/11.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Varillas II</span></button><button type="button" class="film-frame" data-work="Suso Sánchez · 25 años de música" aria-hidden="true" tabindex="-1"><span class="film-num">12A ▸</span><img src="media/carrete/12.jpg" alt="" width="360" height="240" decoding="async"><span class="film-word">Suso · 25 años</span></button></div></div>
@@ -1365,7 +1385,7 @@
     document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');render(b.dataset.filter)}));document.querySelector('.project-arrow-prev').addEventListener('click',()=>stepProject(-1));document.querySelector('.project-arrow-next').addEventListener('click',()=>stepProject(1));
     photoViewer.addEventListener('touchstart',e=>{if(e.touches.length===1)photoTouchStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
     photoViewer.addEventListener('touchend',e=>{if(!photoTouchStart||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-photoTouchStart.x,dy=e.changedTouches[0].clientY-photoTouchStart.y;photoTouchStart=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)stepPhoto(dx<0?1:-1)},{passive:true});
-    document.querySelector('.close').addEventListener('click',closePhoto);document.querySelector('.photo-viewer-close').addEventListener('click',closePhoto);document.querySelector('.photo-nav.prev').addEventListener('click',()=>stepPhoto(-1));document.querySelector('.photo-nav.next').addEventListener('click',()=>stepPhoto(1));lightbox.addEventListener('click',e=>{if(e.target===lightbox)closePhoto()});document.addEventListener('keydown',e=>{if(photoViewer.classList.contains('open')){if(e.key==='Escape')closePhoto();else if(e.key==='ArrowLeft')stepPhoto(-1);else if(e.key==='ArrowRight')stepPhoto(1)}else if(e.key==='Escape')closePhoto()});document.querySelector('#year').textContent=new Date().getFullYear();const tickers=[...document.querySelectorAll('.ticker,.film')];let tickerFrame=0;window.addEventListener('resize',()=>moveTicker());document.querySelectorAll('button.film-frame').forEach(f=>f.addEventListener('click',()=>openFromFilm(f.dataset.work)));window.addEventListener('resize',()=>moveTicker());function moveTicker(){tickers.forEach(ticker=>{const inner=ticker.querySelector('.ticker-inner,.film-track');if(!inner)return;const half=inner.scrollWidth/2;const distance=half?((window.scrollY*(ticker.classList.contains('coin-film')?.34:.22))%half):0;inner.style.transform=`translate3d(${-distance}px,0,0)`;if(ticker.classList.contains('coin-film'))inner.querySelectorAll('.coin-window img').forEach((img,i)=>img.style.setProperty('--coin-roll',`${window.scrollY*(i%3===0?1.8:i%3===1?1.25:1.55)}deg`))});tickerFrame=0}window.addEventListener('scroll',()=>{if(!tickerFrame)tickerFrame=requestAnimationFrame(moveTicker)},{passive:true});moveTicker();
+    document.querySelector('.close').addEventListener('click',closePhoto);document.querySelector('.photo-viewer-close').addEventListener('click',closePhoto);document.querySelector('.photo-nav.prev').addEventListener('click',()=>stepPhoto(-1));document.querySelector('.photo-nav.next').addEventListener('click',()=>stepPhoto(1));lightbox.addEventListener('click',e=>{if(e.target===lightbox)closePhoto()});document.addEventListener('keydown',e=>{if(photoViewer.classList.contains('open')){if(e.key==='Escape')closePhoto();else if(e.key==='ArrowLeft')stepPhoto(-1);else if(e.key==='ArrowRight')stepPhoto(1)}else if(e.key==='Escape')closePhoto()});document.querySelector('#year').textContent=new Date().getFullYear();const tickers=[...document.querySelectorAll('.ticker,.film')];let tickerFrame=0;window.addEventListener('resize',()=>moveTicker());document.querySelectorAll('button.film-frame').forEach(f=>f.addEventListener('click',()=>openFromFilm(f.dataset.work)));window.addEventListener('resize',()=>moveTicker());function moveTicker(){tickers.forEach(ticker=>{const inner=ticker.querySelector('.ticker-inner,.film-track');if(!inner)return;const half=inner.scrollWidth/2;const distance=half?(((window.scrollY*(ticker.classList.contains('coin-film')?.34:.22)+(ticker.stripOffset||0))%half)+half)%half:0;inner.style.transform=`translate3d(${-distance}px,0,0)`;if(ticker.classList.contains('coin-film'))inner.querySelectorAll('.coin-window img').forEach((img,i)=>img.style.setProperty('--coin-roll',`${(window.scrollY+(ticker.stripOffset||0)*3)*(i%3===0?1.8:i%3===1?1.25:1.55)}deg`))});tickerFrame=0}window.addEventListener('scroll',()=>{if(!tickerFrame)tickerFrame=requestAnimationFrame(moveTicker)},{passive:true});moveTicker();
 const titleObserverPending=new WeakMap();
 const titleObserver=('IntersectionObserver'in window)?new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
@@ -1509,6 +1529,51 @@ const fxMark=document.querySelector('.sixpelas-mark');
 fxButton(fxMark,()=>{
   const img=fxMark.querySelector('img');if(img.getAnimations().length)return;fxCoin();
   if(fxMoves.matches)img.animate([{transform:'perspective(500px) translateY(0) rotateY(0)'},{transform:'perspective(500px) translateY(-38px) rotateY(540deg)',offset:.5},{transform:'perspective(500px) translateY(0) rotateY(1080deg)'}],{duration:900,easing:'ease-in-out'});
+});
+
+/* Carretes: se arrastran con el dedo y se mueven con la rueda del ratón */
+document.querySelectorAll('.film').forEach(strip=>{
+  const calm=matchMedia('(prefers-reduced-motion:reduce)');
+  let target=0,frame=0,pointer=null,startX=0,startY=0,lastX=0,lastTime=0,speed=0,dragging=false,dragged=false;
+  strip.stripOffset=0;
+  function glide(){
+    const gap=target-strip.stripOffset;
+    strip.stripOffset=Math.abs(gap)<.5||calm.matches?target:strip.stripOffset+gap*.18;
+    moveTicker();
+    frame=strip.stripOffset===target?0:requestAnimationFrame(glide);
+  }
+  const run=()=>{if(!frame)frame=requestAnimationFrame(glide)};
+  strip.addEventListener('wheel',e=>{
+    if(e.ctrlKey)return; // zoom del navegador
+    e.preventDefault();
+    const unit=e.deltaMode===1?32:e.deltaMode===2?strip.clientWidth:1;
+    target+=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*unit;run();
+  },{passive:false});
+  strip.addEventListener('pointerdown',e=>{
+    dragged=false;
+    if(e.pointerType==='mouse'||!e.isPrimary)return;
+    pointer=e.pointerId;startX=lastX=e.clientX;startY=e.clientY;lastTime=e.timeStamp;speed=0;dragging=false;
+    target=strip.stripOffset; // un toque frena la inercia
+  });
+  strip.addEventListener('pointermove',e=>{
+    if(e.pointerId!==pointer)return;
+    if(!dragging){
+      const x=Math.abs(e.clientX-startX);
+      if(x<8||x<Math.abs(e.clientY-startY))return;
+      dragging=dragged=true;strip.setPointerCapture(pointer);
+    }
+    const step=lastX-e.clientX;
+    speed=step/Math.max(1,e.timeStamp-lastTime);lastX=e.clientX;lastTime=e.timeStamp;
+    target+=step;strip.stripOffset=target;moveTicker();
+  });
+  const release=e=>{
+    if(e.pointerId!==pointer)return;
+    if(dragging&&e.timeStamp-lastTime<80&&!calm.matches){target+=speed*220;run()}
+    pointer=null;dragging=false;
+  };
+  strip.addEventListener('pointerup',release);
+  strip.addEventListener('pointercancel',release);
+  strip.addEventListener('click',e=>{if(dragged&&e.detail!==0){e.preventDefault();e.stopPropagation()}dragged=false},true);
 });
 </script>
 </body>
