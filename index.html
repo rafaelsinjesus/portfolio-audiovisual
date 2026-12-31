@@ -1016,10 +1016,10 @@
 
     /* El trazo nace en la punta del bolígrafo y avanza con su movimiento */
     .pen-scribble{stroke-dasharray:1!important;stroke-dashoffset:1;opacity:0}
-    .about-pen.is-writing .pen-body{animation:pen-write 850ms cubic-bezier(.45,.02,.2,1) both}
-    .about-pen.is-writing .pen-scribble{animation:pen-trail 850ms cubic-bezier(.45,.02,.2,1) both}
-    .about-pen.is-writing .pen-clicker,
-    .about-pen.is-writing .pen-clicker-highlight{animation:pen-press 220ms ease-in-out both}
+    #sobre-mi .about-title-line h2.title-in + .about-pen.is-writing .pen-body{animation:pen-write 850ms cubic-bezier(.45,.02,.2,1) both}
+    #sobre-mi .about-title-line h2.title-in + .about-pen.is-writing .pen-scribble{animation:pen-trail 850ms cubic-bezier(.45,.02,.2,1) both}
+    #sobre-mi .about-title-line h2.title-in + .about-pen.is-writing .pen-clicker,
+    #sobre-mi .about-title-line h2.title-in + .about-pen.is-writing .pen-clicker-highlight{animation:pen-press 220ms ease-in-out both}
     @keyframes pen-write{
       0%{transform:translate(0,0) rotate(-5deg)}
       38%{transform:translate(19px,5px) rotate(4deg)}
