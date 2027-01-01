@@ -1,3 +1,26 @@
+/* Primer carrete: en cada visita salen todos los trabajos, en otro orden y con otros fotogramas */
+(()=>{
+const works=[
+ ["Cenizas", "Cenizas", ["carrete/01", "carrete/extra/cenizas-1", "carrete/extra/cenizas-2", "carrete/extra/cenizas-3"]],
+ ["Varillas II", "Varillas II", ["carrete/11", "carrete/extra/varillas-1", "carrete/extra/varillas-2", "carrete/extra/varillas-3"]],
+ ["Si no lo veo, no lo creo", "Si no lo veo", ["carrete/extra/novi-1", "carrete/extra/novi-2", "carrete/extra/novi-3"]],
+ ["Santos que yo te pinte", "Santos", ["carrete/extra/santos-1", "carrete/extra/santos-2", "carrete/extra/santos-3"]],
+ ["Domingo de bote / Domingo de voto", "Domingo de bote", ["carrete/extra/domingo-1", "carrete/extra/domingo-2", "carrete/extra/domingo-3"]],
+ ["Mala leche", "Mala leche", ["carrete/05", "carrete/extra/leche-1", "carrete/extra/leche-2"]],
+ ["Ruleta charra", "Ruleta charra", ["carrete/09", "carrete/extra/ruleta-2", "carrete/extra/ruleta-3"]],
+ ["Tele-Vidente", "Tele-Vidente", ["carrete/extra/tele-1", "carrete/extra/tele-2", "carrete/extra/tele-3"]],
+ ["Donde hubo fuego", "Donde hubo fuego", ["carrete/07", "carrete/extra/fuego-2", "carrete/extra/fuego-3"]],
+ ["En los 90", "En los 90", ["carrete/03", "carrete/extra/venturi-1", "carrete/extra/venturi-2", "carrete/extra/venturi-3"]],
+ ["Sfera con Sfera", "Sfera con Sfera", ["carrete/02", "carrete/06", "carrete/10", "carrete/extra/sfera-1", "carrete/extra/sfera-2", "carrete/extra/sfera-3", "carrete/extra/sfera-4", "carrete/extra/sfera-5", "carrete/extra/sfera-6", "carrete/extra/sfera-7", "carrete/extra/sfera-8"]],
+ ["Suso Sánchez · 25 años de música", "Suso · 25 años", ["carrete/04", "carrete/08", "carrete/12", "carrete/extra/suso-1", "carrete/extra/suso-2", "carrete/extra/suso-3", "carrete/extra/suso-4", "carrete/extra/suso-5", "carrete/extra/suso-6", "carrete/extra/suso-7", "carrete/extra/suso-8"]],
+];
+const track=document.querySelector('.film:not(.coin-film) .film-track');if(!track)return;
+const shuffle=list=>{for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list};
+const frames=shuffle(works.map(([work,label,pics])=>({work,label,pic:pics[Math.floor(Math.random()*pics.length)]})));
+const html=copy=>frames.map(({work,label,pic},i)=>'<button type="button" class="film-frame" data-work="'+work+'" '+(copy?'aria-hidden="true" tabindex="-1"':'aria-label="Abrir '+work+'"')+'><span class="film-num">'+(i+1)+'A ▸</span><img src="media/'+pic+'.webp" alt="" width="360" height="240" decoding="async"><span class="film-word">'+label+'</span></button>').join('');
+track.innerHTML=html(false)+html(true);
+})();
+
 
     // Añade tus trabajos aquí. Usa archivos en una carpeta "media" junto a este HTML.
     // Imagen: { title: '...', type: 'Fotografía', year: '2026', src: 'media/foto.jpg' }

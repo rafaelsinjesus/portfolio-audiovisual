@@ -4012,9 +4012,6 @@ a:focus:not(:focus-visible),
   .contact-row .call-phone {
     display: inline-flex;
   }
-  .contact-row .copy-phone {
-    display: none;
-  }
 }
 @media (max-width:520px) {
   .contact-list>.contact-row.copy-phone-row {
@@ -4075,5 +4072,28 @@ a:focus:not(:focus-visible),
     height: auto;
     padding-bottom: 12px;
     gap: 2px;
+  }
+}
+
+/* Teléfono dibujado del botón de copiar */
+.contact-row .copy-phone svg.phone-sticker {
+  width: 24px;
+  height: 24px;
+  rotate: -6deg;
+  overflow: visible;
+}
+/* En móvil el número va en su línea y debajo caben los dos botones */
+@media (max-width:520px) {
+  .contact-list>.contact-row.copy-phone-row .contact-row-end {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    padding-right: 5px;
+    box-sizing: border-box;
+  }
+  .contact-list>.contact-row.copy-phone-row .contact-row-end>.contact-handle {
+    flex: 0 0 100%;
+    max-width: 100%;
+    text-align: right;
   }
 }
