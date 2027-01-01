@@ -572,6 +572,43 @@ document.querySelectorAll('.doodle').forEach(el=>fxButton(el,()=>{
   if(!fxMoves.matches)return;
   el.animate([{scale:1},{scale:.84},{scale:1.1},{scale:1}],{duration:320,easing:'ease-out'});
 }));
+/* Teléfono de vasos de la portada: al pulsarlo el cordel se desenreda, vibra y llega el mensaje */
+(()=>{
+const phone=document.querySelector('.cups-phone');if(!phone)return;
+const string=phone.querySelector('.cups-string'),parts=string.getAttribute('d').split(/(-?\d+(?:\.\d+)?)/),nums=parts.filter((_,i)=>i%2).map(Number);
+/* el cordel tenso tiene los mismos puntos que el enredado, repartidos en línea recta */
+const points=nums.length/2,taut=nums.map((_,i)=>i%2?55:76+288*(i>>1)/(points-1));
+let amount=0,frame=0,connected=false;
+function draw(k,wave){
+  let n=0;
+  string.setAttribute('d',parts.map((part,i)=>{
+    if(!(i%2))return part;
+    const j=n++;let v=nums[j]+(taut[j]-nums[j])*k;
+    if(j%2)v+=wave*Math.sin(Math.PI*(taut[j-1]-76)/288);
+    return v.toFixed(1);
+  }).join(''));
+}
+fxButton(phone,()=>{
+  connected=!connected;cancelAnimationFrame(frame);
+  phone.setAttribute('aria-pressed',connected);phone.classList.remove('heard');
+  phone.setAttribute('aria-label','Teléfono de vasos: '+(connected?'enredar':'desenredar')+' el cordel');
+  if(connected){fxTone(196,0,.5,.14,'triangle');fxTone(294,.12,.45,.09,'triangle');fxTone(880,.75,.18,.07,'sine')}
+  else fxTone(147,0,.3,.12,'triangle');
+  const from=amount,to=connected?1:0;
+  if(!fxMoves.matches){amount=to;draw(to,0);phone.classList.toggle('heard',connected);return}
+  let start;
+  const step=now=>{
+    start??=now;
+    const t=(now-start)/1000,k=Math.min(1,t/.6);
+    amount=from+(to-from)*(1-(1-k)**3);
+    const buzz=connected&&t>.45?16*Math.exp(-(t-.45)*3.2)*Math.sin((t-.45)*38):0;
+    draw(amount,buzz);
+    if(connected&&t>.75)phone.classList.add('heard');
+    if(t<(connected?1.8:.6))frame=requestAnimationFrame(step);else draw(amount,0);
+  };
+  frame=requestAnimationFrame(step);
+});
+})();
 /* El boli dibuja la R del icono de la web. Un único avance (0 a 1) mueve la punta y la tinta:
    el primer tramo lleva la punta, sin tinta, al inicio de la letra; el resto escribe y vuelve al sitio. */
 const penHand=document.querySelector('.pen-hand'),penLine=document.querySelector('.pen-scribble'),pen=penHand.closest('.about-pen');

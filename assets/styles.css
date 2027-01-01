@@ -4089,3 +4089,51 @@ a:focus:not(:focus-visible),
   rotate: -6deg;
   overflow: visible;
 }
+
+/* Teléfono de vasos de la portada */
+.cups-phone {
+  display: block;
+  width: min(100%,440px);
+  height: auto;
+  margin-top: 14px;
+  overflow: visible;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cups-phone:focus {
+  outline: none;
+}
+.cups-phone:focus-visible {
+  outline: 3px solid #1B2781;
+  outline-offset: 4px;
+}
+.cups-phone .cup {
+  transition: translate .2s ease;
+}
+.cups-phone:hover .cup-left {
+  translate: -4px 0;
+}
+.cups-phone:hover .cup-right {
+  translate: 4px 0;
+}
+.cups-bubble {
+  opacity: 0;
+  scale: .4;
+  transform-origin: 390px 20px;
+  transition: opacity .15s ease,scale .3s cubic-bezier(.2,1.6,.4,1);
+}
+.cups-phone.heard .cups-bubble {
+  opacity: 1;
+  scale: 1;
+}
+@media (max-width:520px) {
+  .cups-phone {
+    width: min(100%,310px);
+    margin-top: 8px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .cups-phone .cup,.cups-bubble {
+    transition: none;
+  }
+}
