@@ -27,10 +27,10 @@
       container.innerHTML='';
       const layers=[0,1].map(()=>{
         const el=document.createElement('div');
-        el.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .65s ease;overflow:hidden';
+        el.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:0;overflow:hidden';
         container.appendChild(el);return el;
       });
-      let index=0,active=0,switching=false,sequenceToken=0,imageTimer=null;
+      let index=0,active=0,switching=false,imageTimer=null,upcoming=null;
       const isImage=src=>/\.(?:jpe?g|png|webp)(?:[?#].*)?$/i.test(src)||src.includes('i.ytimg.com/');
       function prepare(layer,clip){
         return new Promise((resolve,reject)=>{
@@ -61,8 +61,14 @@
           layer.appendChild(media);
         });
       }
+      /* La siguiente preview se carga escondida mientras suena la actual, para poder cortar sin fundido */
+      function preload(){
+        upcoming=prepare(layers[1-active],clips[(index+1)%clips.length]);
+        upcoming.catch(()=>{});
+      }
       function scheduleCurrent(layer,clip){
         clearTimeout(imageTimer);
+        preload();
         const media=layer.firstElementChild;
         if(!media)return;
         if(media.tagName==='IMG'){
@@ -71,7 +77,7 @@
           const check=()=>{
             if(switching||layers[active]!==layer)return;
             const remaining=clip.end!=null?clip.end-media.currentTime:media.duration-media.currentTime;
-            if(Number.isFinite(remaining)&&remaining<=.22)advance();
+            if(Number.isFinite(remaining)&&remaining<=.06)advance();
           };
           media.addEventListener('timeupdate',check);
           media.addEventListener('ended',advance,{once:true});
@@ -80,27 +86,21 @@
       async function advance(){
         if(switching)return;
         switching=true;
-        const token=++sequenceToken,old=active,next=1-active,nextIndex=(index+1)%clips.length;
+        const old=active,next=1-active,nextIndex=(index+1)%clips.length;
         clearTimeout(imageTimer);
-        const oldMedia=layers[old].firstElementChild;
-        if(oldMedia&&oldMedia.tagName==='VIDEO')oldMedia.pause();
         try{
-          await prepare(layers[next],clips[nextIndex]);
-          if(token!==sequenceToken)return;
+          await upcoming;
           const nextMedia=layers[next].firstElementChild;
           if(nextMedia&&nextMedia.tagName==='VIDEO')await nextMedia.play().catch(()=>{});
-          if(token!==sequenceToken)return;
+          /* Corte limpio: primero aparece la nueva y en el mismo fotograma se esconde la anterior */
           layers[next].style.opacity='1';layers[old].style.opacity='0';
-          window.setTimeout(()=>{
-            if(token!==sequenceToken)return;
-            const previous=layers[old].firstElementChild;
-            if(previous&&previous.tagName==='VIDEO')previous.pause();
-            active=next;index=nextIndex;switching=false;
-            scheduleCurrent(layers[active],clips[index]);
-          },700);
+          const previous=layers[old].firstElementChild;
+          if(previous&&previous.tagName==='VIDEO')previous.pause();
+          active=next;index=nextIndex;switching=false;
+          scheduleCurrent(layers[active],clips[index]);
         }catch(error){
-          if(token!==sequenceToken)return;
-          layers[old].style.opacity='1';switching=false;
+          /* Si una preview falla, se salta y se mantiene la imagen actual mientras tanto */
+          index=nextIndex;switching=false;preload();
           imageTimer=window.setTimeout(advance,900);
         }
       }
@@ -544,7 +544,7 @@ function fxButton(el,action){
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();action()}});
 }
 document.querySelectorAll('.doodle').forEach(el=>fxButton(el,()=>{
-  if(el.matches('.about-pen')){fxPlay(el);penMove(!penForward,120);return}
+  if(el.matches('.about-pen')){fxPlay(el);penPress(!penForward);penMove(!penForward,120);return}
   const on=!el.classList.toggle('off');el.setAttribute('aria-pressed',on);fxPlay(el);
   if(!fxMoves.matches)return;
   el.animate([{scale:1},{scale:.84},{scale:1.1},{scale:1}],{duration:320,easing:'ease-out'});
@@ -568,21 +568,23 @@ function penShow(progress){
   penHand.setAttribute('transform',`translate(${point.x-penRest.x} ${point.y-penRest.y})`);
   penLine.style.opacity=ink?1:0;penLine.style.strokeDashoffset=1-ink;
 }
-function penStop(){clearTimeout(penTimer);cancelAnimationFrame(penFrame);pen.classList.remove('writing')}
-function penReset(){penStop();penForward=false;penShow(0)}
-/* forward escribe (con el pulsador hundido); si no, deshace el mismo recorrido */
+function penStop(){clearTimeout(penTimer);cancelAnimationFrame(penFrame)}
+/* El pulsador se queda hundido mientras la letra está escrita, como en un boli de verdad */
+function penPress(down){pen.classList.toggle('pressed',down);pen.setAttribute('aria-pressed',down)}
+function penReset(){penStop();penForward=false;penPress(false);penShow(0)}
+/* forward escribe; si no, deshace el mismo recorrido */
 function penMove(forward,wait){
   penStop();penForward=forward;
   const end=forward?1:0;
-  if(!fxMoves.matches){penShow(end);return}
+  if(!fxMoves.matches){penPress(forward);penShow(end);return}
   penTimer=setTimeout(()=>{
     const from=penProgress,time=(forward?2600:1800)*Math.abs(end-from);
     let start;
+    penPress(forward);
     const step=now=>{
       start??=now;
       const k=time?Math.min(1,(now-start)/time):1;
       penShow(from+(end-from)*k);
-      pen.classList.toggle('writing',forward&&k<1&&penProgress>=PEN_LIFT);
       if(k<1)penFrame=requestAnimationFrame(step);
     };
     penFrame=requestAnimationFrame(step);
