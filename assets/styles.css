@@ -4267,3 +4267,24 @@ a:focus:not(:focus-visible),
     animation: none;
   }
 }
+/* El color de la portada sigue por debajo del carrete inclinado, sin dejar una franja clara */
+.foco .hero {
+  margin-bottom: -56px;
+  min-height: calc(100svh - 20px);
+  padding-bottom: 146px;
+}
+@media (max-width:520px) {
+  .foco .hero {
+    min-height: calc(100svh - 10px);
+    padding-bottom: 104px;
+  }
+}
+/* Borde recto del carrete inclinado: algunos móviles dibujan a escalones el borde recortado */
+.film:not(.coin-film) {
+  border-top: 1.5px solid #171B45;
+  border-bottom: 1.5px solid #171B45;
+  box-shadow: 0 0 1px #171B45;
+  outline: 1px solid transparent;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
