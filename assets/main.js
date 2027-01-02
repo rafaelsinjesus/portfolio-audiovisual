@@ -572,20 +572,6 @@ document.querySelectorAll('.doodle').forEach(el=>fxButton(el,()=>{
   if(!fxMoves.matches)return;
   el.animate([{scale:1},{scale:.84},{scale:1.1},{scale:1}],{duration:320,easing:'ease-out'});
 }));
-/* Megáfono de la portada: entra de un salto y, al pulsarlo, da una voz que subraya el titular */
-(()=>{
-const mega=document.querySelector('.megaphone');if(!mega)return;
-if('IntersectionObserver'in window){
-  new IntersectionObserver(([entry])=>mega.classList.toggle('in',entry.isIntersecting),{threshold:.25}).observe(mega);
-}else mega.classList.add('in');
-fxButton(mega,()=>{
-  fxTone(233,0,.16,.07,'sawtooth');fxTone(349,.14,.38,.07,'sawtooth');
-  if(!fxMoves.matches)return;
-  mega.querySelector('.mega-body').animate([{rotate:'0deg',scale:1},{rotate:'-9deg',scale:1.12},{rotate:'5deg',scale:1.06},{rotate:'-3deg',scale:1.08},{rotate:'0deg',scale:1}],{duration:600,easing:'ease-out'});
-  mega.querySelector('.mega-rays').animate([{opacity:0,scale:.75},{opacity:1,scale:1.18},{opacity:.3,scale:.95},{opacity:1,scale:1.22},{opacity:1,scale:1}],{duration:800,easing:'ease-out'});
-  document.querySelector('.hero h1 em')?.animate([{textShadow:'0 0 0 rgba(244,200,106,0)'},{textShadow:'5px 5px 0 #F4C86A',offset:.25},{textShadow:'5px 5px 0 #F4C86A',offset:.7},{textShadow:'0 0 0 rgba(244,200,106,0)'}],{duration:1300,easing:'ease-out'});
-});
-})();
 /* El boli dibuja la R del icono de la web. Un único avance (0 a 1) mueve la punta y la tinta:
    el primer tramo lleva la punta, sin tinta, al inicio de la letra; el resto escribe y vuelve al sitio. */
 const penHand=document.querySelector('.pen-hand'),penLine=document.querySelector('.pen-scribble'),pen=penHand.closest('.about-pen');
