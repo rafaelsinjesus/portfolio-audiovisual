@@ -572,41 +572,18 @@ document.querySelectorAll('.doodle').forEach(el=>fxButton(el,()=>{
   if(!fxMoves.matches)return;
   el.animate([{scale:1},{scale:.84},{scale:1.1},{scale:1}],{duration:320,easing:'ease-out'});
 }));
-/* Teléfono de vasos de la portada: al pulsarlo el cordel se desenreda, vibra y llega el mensaje */
+/* Megáfono de la portada: entra de un salto y, al pulsarlo, da una voz que subraya el titular */
 (()=>{
-const phone=document.querySelector('.cups-phone');if(!phone)return;
-const string=phone.querySelector('.cups-string'),parts=string.getAttribute('d').split(/(-?\d+(?:\.\d+)?)/),nums=parts.filter((_,i)=>i%2).map(Number);
-/* el cordel tenso tiene los mismos puntos que el enredado, repartidos en línea recta */
-const points=nums.length/2,taut=nums.map((_,i)=>i%2?55:76+288*(i>>1)/(points-1));
-let amount=0,frame=0,connected=false;
-function draw(k,wave){
-  let n=0;
-  string.setAttribute('d',parts.map((part,i)=>{
-    if(!(i%2))return part;
-    const j=n++;let v=nums[j]+(taut[j]-nums[j])*k;
-    if(j%2)v+=wave*Math.sin(Math.PI*(taut[j-1]-76)/288);
-    return v.toFixed(1);
-  }).join(''));
-}
-fxButton(phone,()=>{
-  connected=!connected;cancelAnimationFrame(frame);
-  phone.setAttribute('aria-pressed',connected);phone.classList.remove('heard');
-  phone.setAttribute('aria-label','Teléfono de vasos: '+(connected?'enredar':'desenredar')+' el cordel');
-  if(connected){fxTone(196,0,.5,.14,'triangle');fxTone(294,.12,.45,.09,'triangle');fxTone(880,.75,.18,.07,'sine')}
-  else fxTone(147,0,.3,.12,'triangle');
-  const from=amount,to=connected?1:0;
-  if(!fxMoves.matches){amount=to;draw(to,0);phone.classList.toggle('heard',connected);return}
-  let start;
-  const step=now=>{
-    start??=now;
-    const t=(now-start)/1000,k=Math.min(1,t/.6);
-    amount=from+(to-from)*(1-(1-k)**3);
-    const buzz=connected&&t>.45?16*Math.exp(-(t-.45)*3.2)*Math.sin((t-.45)*38):0;
-    draw(amount,buzz);
-    if(connected&&t>.75)phone.classList.add('heard');
-    if(t<(connected?1.8:.6))frame=requestAnimationFrame(step);else draw(amount,0);
-  };
-  frame=requestAnimationFrame(step);
+const mega=document.querySelector('.megaphone');if(!mega)return;
+if('IntersectionObserver'in window){
+  new IntersectionObserver(([entry])=>mega.classList.toggle('in',entry.isIntersecting),{threshold:.25}).observe(mega);
+}else mega.classList.add('in');
+fxButton(mega,()=>{
+  fxTone(233,0,.16,.07,'sawtooth');fxTone(349,.14,.38,.07,'sawtooth');
+  if(!fxMoves.matches)return;
+  mega.querySelector('.mega-body').animate([{rotate:'0deg',scale:1},{rotate:'-9deg',scale:1.12},{rotate:'5deg',scale:1.06},{rotate:'-3deg',scale:1.08},{rotate:'0deg',scale:1}],{duration:600,easing:'ease-out'});
+  mega.querySelector('.mega-rays').animate([{opacity:0,scale:.75},{opacity:1,scale:1.18},{opacity:.3,scale:.95},{opacity:1,scale:1.22},{opacity:1,scale:1}],{duration:800,easing:'ease-out'});
+  document.querySelector('.hero h1 em')?.animate([{textShadow:'0 0 0 rgba(244,200,106,0)'},{textShadow:'5px 5px 0 #F4C86A',offset:.25},{textShadow:'5px 5px 0 #F4C86A',offset:.7},{textShadow:'0 0 0 rgba(244,200,106,0)'}],{duration:1300,easing:'ease-out'});
 });
 })();
 /* El boli dibuja la R del icono de la web. Un único avance (0 a 1) mueve la punta y la tinta:
