@@ -572,10 +572,10 @@ document.querySelectorAll('.doodle').forEach(el=>fxButton(el,()=>{
   if(!fxMoves.matches)return;
   el.animate([{scale:1},{scale:.84},{scale:1.1},{scale:1}],{duration:320,easing:'ease-out'});
 }));
-/* Cuerda de la portada: se tira de ella y se enciende la luz */
+/* Cuerda de la portada: el pomo tiene peso, la cuerda se estira, se dobla y rebota */
 (()=>{
 const cord=document.querySelector('.pull-cord');if(!cord)return;
-const root=document.documentElement,swing=cord.querySelector('.cord-swing');
+const root=document.documentElement,knob=cord.querySelector('.cord-knob'),tag=cord.querySelector('.cord-tag'),paths=cord.querySelectorAll('.cord-rope path');
 window.focoListo=true;root.classList.add('foco');
 function toggle(){
   const on=root.classList.toggle('luz');
@@ -583,26 +583,69 @@ function toggle(){
   cord.setAttribute('aria-label','Tirar de la cuerda para '+(on?'apagar':'encender')+' la luz');
   fxTone(on?1250:820,0,.045,.1,'square');fxTone(on?620:410,.07,.05,.08,'square');
 }
-const sway=()=>{if(fxMoves.matches)swing.animate([{rotate:'0deg'},{rotate:'7deg'},{rotate:'-5deg'},{rotate:'3deg'},{rotate:'-1.5deg'},{rotate:'0deg'}],{duration:1500,easing:'ease-in-out'})};
-let startY=null,pull=0,dragged=false;
-cord.addEventListener('pointerdown',e=>{startY=e.clientY;pull=0;dragged=false;cord.setPointerCapture(e.pointerId)});
-cord.addEventListener('pointermove',e=>{if(startY===null)return;pull=Math.max(0,Math.min(60,e.clientY-startY));swing.style.translate='0 '+pull+'px'});
-const release=cancelled=>{
-  if(startY===null)return;startY=null;swing.style.translate='';
-  if(pull<6)return;
-  dragged=true;
-  if(fxMoves.matches)swing.animate([{translate:'0 '+pull+'px'},{translate:'0 -7px'},{translate:'0 0'}],{duration:380,easing:'ease-out'});
-  if(!cancelled&&pull>18){toggle();sway()}
-};
+/* x, y: desplazamiento del pomo. bend: centro de la cuerda, que va con retraso. lag: la etiqueta, más aún */
+const p={x:0,y:0,vx:0,vy:0,bend:0,vbend:0,lag:0,vlag:0};
+let drag=null,tapping=false,clicked=false,frame=0,last=0;
+function draw(){
+  const end=cord.offsetHeight-16,top=-90,midY=(top+end+p.y)/2;
+  const d=`M28 ${top}Q${(28+p.bend).toFixed(2)} ${midY.toFixed(2)} ${(28+p.x).toFixed(2)} ${(end+p.y).toFixed(2)}`;
+  paths.forEach(path=>path.setAttribute('d',d));
+  const tilt=-Math.atan2(p.x-p.bend*.5,(end+p.y-top)/2)*57.3*.9;
+  knob.style.translate=p.x.toFixed(2)+'px '+p.y.toFixed(2)+'px';
+  knob.style.rotate=tilt.toFixed(2)+'deg';
+  tag.style.translate=`calc(-50% + ${(p.x+(p.lag-p.x)*.5).toFixed(2)}px) ${p.y.toFixed(2)}px`;
+  tag.style.rotate=(-3+(p.x-p.lag)*.9).toFixed(2)+'deg';
+}
+function step(dt){
+  if(!drag){
+    /* vertical: muelle con un poco de rebote; lateral: péndulo que se va calmando */
+    const target=tapping?40:0;
+    p.vy+=((target-p.y)*(tapping?380:300)-p.vy*(tapping?30:13))*dt;p.y+=p.vy*dt;
+    p.vx+=(-p.x*42-p.vx*1.9)*dt;p.x+=p.vx*dt;
+    if(tapping&&p.y>30){tapping=false;toggle();p.vx+=55}
+  }
+  p.vbend+=((p.x*.5-p.bend)*190-p.vbend*9)*dt;p.bend+=p.vbend*dt;
+  p.vlag+=((p.x-p.lag)*90-p.vlag*6)*dt;p.lag+=p.vlag*dt;
+}
+function loop(now){
+  let dt=Math.min(.05,(now-(last||now-16))/1000);last=now;
+  for(;dt>0;dt-=1/240)step(Math.min(dt,1/240));
+  draw();
+  const energy=Math.abs(p.x)+Math.abs(p.y)+Math.abs(p.bend)+Math.abs(p.lag)+(Math.abs(p.vx)+Math.abs(p.vy)+Math.abs(p.vbend)+Math.abs(p.vlag))*.05;
+  if(drag||tapping||energy>.25)frame=requestAnimationFrame(loop);
+  else{for(const k in p)p[k]=0;draw();frame=0;last=0}
+}
+const run=()=>{if(!frame){last=0;frame=requestAnimationFrame(loop)}};
+const tug=()=>{if(!fxMoves.matches){toggle();return}tapping=true;run()};
+cord.addEventListener('pointerdown',e=>{
+  if(e.button)return;
+  clicked=false;tapping=false;
+  drag={px:e.clientX,py:e.clientY,x:p.x,y:p.y,t:e.timeStamp,moved:0,fired:false};
+  cord.setPointerCapture(e.pointerId);if(fxMoves.matches)run();
+});
+cord.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const dx=e.clientX-drag.px,dy=e.clientY-drag.py,dt=Math.max(8,e.timeStamp-drag.t)/1000;drag.t=e.timeStamp;
+  drag.moved=Math.max(drag.moved,Math.hypot(dx,dy));
+  /* cuanto más se estira, más cuesta */
+  const x=Math.max(-44,Math.min(44,drag.x+dx*.7)),raw=drag.y+dy,y=raw>0?72*(1-Math.exp(-raw/68)):raw*.18;
+  p.vx=(x-p.x)/dt*.35;p.vy=(y-p.y)/dt*.35;p.x=x;p.y=y;
+  if(!drag.fired&&y>32){drag.fired=true;toggle()}
+});
+function release(cancelled){
+  if(!drag)return;
+  const {moved,fired}=drag;drag=null;clicked=true;
+  if(!cancelled&&!fired&&moved<8)tug();
+  else if(fxMoves.matches){p.vx=Math.max(-220,Math.min(220,p.vx));p.vy=Math.max(-400,Math.min(400,p.vy));run()}
+  if(!fxMoves.matches){for(const k in p)p[k]=0;draw()}
+}
 cord.addEventListener('pointerup',()=>release(false));
 cord.addEventListener('pointercancel',()=>release(true));
-/* toque, clic o teclado: la cuerda baja sola */
-cord.addEventListener('click',e=>{
-  if(dragged&&e.detail){dragged=false;return}
-  dragged=false;
-  if(fxMoves.matches)swing.animate([{translate:'0 0'},{translate:'0 34px',offset:.35},{translate:'0 -7px',offset:.7},{translate:'0 0'}],{duration:480,easing:'ease-out'});
-  window.setTimeout(()=>{toggle();sway()},fxMoves.matches?160:0);
-});
+/* teclado y lectores de pantalla */
+cord.addEventListener('click',e=>{if(clicked&&e.detail){clicked=false;return}clicked=false;tug()});
+draw();addEventListener('resize',draw);
+/* un empujoncito al entrar, para que se vea que cuelga */
+window.setTimeout(()=>{if(fxMoves.matches&&!drag){p.vx+=110;run()}},1100);
 })();
 /* El boli dibuja la R del icono de la web. Un único avance (0 a 1) mueve la punta y la tinta:
    el primer tramo lleva la punta, sin tinta, al inicio de la letra; el resto escribe y vuelve al sitio. */
