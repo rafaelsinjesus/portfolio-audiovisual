@@ -460,7 +460,11 @@ const titleObserver=('IntersectionObserver'in window)?new IntersectionObserver(e
     },delay);
     titleObserverPending.set(el,timer);
   });
-},{threshold:0,rootMargin:'0px 0px -28% 0px'}):null;function watchTitles(root=document){root.querySelectorAll('h1,.work-heading,.about-heading,.contact-intro,.sixpelas h2,.project-detail-heading h2,.detail-player h3,.project-detail-heading .eyebrow').forEach(el=>{if(titleObserver)titleObserver.observe(el);else if(el.matches('.work-heading,.about-heading,.contact-intro')){el.classList.add('is-visible');const heading=el.querySelector('h2');if(heading)heading.classList.add('title-in');if(el.matches('.work-heading'))el.querySelector('.projector-art')?.classList.add('title-in')}else{el.classList.add('title-in');if(el.matches('#seis-pelas h2'))el.closest('.sixpelas')?.classList.add('coin-in')}})}watchTitles();const sixPelasVideo=document.querySelector('#seis-pelas .sixpelas-backdrop video');
+},{threshold:0,rootMargin:'0px 0px -28% 0px'}):null;function watchTitles(root=document){root.querySelectorAll('.work-heading,.about-heading,.contact-intro,.sixpelas h2,.project-detail-heading h2,.detail-player h3,.project-detail-heading .eyebrow').forEach(el=>{if(titleObserver)titleObserver.observe(el);else if(el.matches('.work-heading,.about-heading,.contact-intro')){el.classList.add('is-visible');const heading=el.querySelector('h2');if(heading)heading.classList.add('title-in');if(el.matches('.work-heading'))el.querySelector('.projector-art')?.classList.add('title-in')}else{el.classList.add('title-in');if(el.matches('#seis-pelas h2'))el.closest('.sixpelas')?.classList.add('coin-in')}})}watchTitles();
+/* El título de portada aparece en cuanto asoma: en móvil queda bajo la foto y no debe esperar al desplazamiento */
+const coverTitle=document.querySelector('h1');
+if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>coverTitle.classList.toggle('title-in',entry.isIntersecting)).observe(coverTitle);else coverTitle.classList.add('title-in');
+const sixPelasVideo=document.querySelector('#seis-pelas .sixpelas-backdrop video');
 if(sixPelasVideo){
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const videoObserver=('IntersectionObserver'in window)?new IntersectionObserver(entries=>{
