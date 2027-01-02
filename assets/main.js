@@ -572,18 +572,51 @@ document.querySelectorAll('.doodle').forEach(el=>fxButton(el,()=>{
   if(!fxMoves.matches)return;
   el.animate([{scale:1},{scale:.84},{scale:1.1},{scale:1}],{duration:320,easing:'ease-out'});
 }));
-/* Foco de la portada: empieza a oscuras y al encenderlo aparece la foto */
+/* Lámpara de la portada: se tira de la cuerda y la luz cae desde arriba */
 (()=>{
-const lamp=document.querySelector('.stage-lamp');if(!lamp)return;
-const root=document.documentElement;
+const cord=document.querySelector('.pull-cord');if(!cord)return;
+const root=document.documentElement,hero=document.querySelector('.hero'),photo=hero.querySelector('.hero-photo img'),ceiling=hero.querySelector('.ceiling'),swing=cord.querySelector('.cord-swing');
 window.focoListo=true;root.classList.add('foco');
-lamp.addEventListener('click',()=>{
+/* La lámpara se cuelga justo encima de la cara, esté donde esté la foto en cada pantalla */
+function place(){
+  const box=hero.getBoundingClientRect(),width=box.width,height=box.height,small=width<=520;
+  const w=photo.offsetWidth,h=photo.offsetHeight,scale=Math.max(w/2000,h/1500),rw=2000*scale,rh=1500*scale;
+  const [px,py]=getComputedStyle(photo).objectPosition.split(' ').map(v=>parseFloat(v)/100);
+  const shift=new DOMMatrix(getComputedStyle(photo).transform).m41;
+  const x=shift+(w-rw)*px+.47*rw,head=(h-rh)*py+.27*rh;
+  const lampWidth=small?92:138,bottom=Math.max(lampWidth*.85,Math.min(head-6,lampWidth*1.15));
+  ceiling.style.cssText='left:'+x+'px;width:'+lampWidth+'px;height:'+bottom+'px';
+  cord.style.left=Math.min(width-34,x+lampWidth*.5+(small?26:48))+'px';
+  cord.style.height=(bottom+(small?54:80))+'px';
+  const top=lampWidth*.4,spread=small?width*.47:Math.min(290,width*.24),y=bottom-6;
+  hero.querySelectorAll('.cone').forEach(p=>p.setAttribute('d',`M${x-top} ${y}H${x+top}L${x+spread} ${height+40}H${x-spread}Z`));
+}
+place();addEventListener('resize',place);photo.addEventListener('load',place);
+function toggle(){
   const on=root.classList.toggle('luz');
-  lamp.setAttribute('aria-pressed',on);
-  lamp.querySelector('.lamp-label').textContent=on?'Apágalo':'Enciéndelo';
-  /* chasquido del interruptor y zumbido de la lámpara al calentarse */
-  fxTone(on?1500:900,0,.05,.09,'square');
-  if(on)fxTone(110,.05,.7,.08,'triangle');
+  cord.setAttribute('aria-pressed',on);
+  cord.setAttribute('aria-label','Tirar de la cuerda para '+(on?'apagar':'encender')+' la luz');
+  fxTone(on?1250:820,0,.045,.1,'square');fxTone(on?620:410,.07,.05,.08,'square');
+}
+const sway=()=>{if(fxMoves.matches)swing.animate([{rotate:'0deg'},{rotate:'7deg'},{rotate:'-5deg'},{rotate:'3deg'},{rotate:'-1.5deg'},{rotate:'0deg'}],{duration:1500,easing:'ease-in-out'})};
+let startY=null,pull=0,dragged=false;
+cord.addEventListener('pointerdown',e=>{startY=e.clientY;pull=0;dragged=false;cord.setPointerCapture(e.pointerId)});
+cord.addEventListener('pointermove',e=>{if(startY===null)return;pull=Math.max(0,Math.min(60,e.clientY-startY));swing.style.translate='0 '+pull+'px'});
+const release=cancelled=>{
+  if(startY===null)return;startY=null;swing.style.translate='';
+  if(pull<6)return;
+  dragged=true;
+  if(fxMoves.matches)swing.animate([{translate:'0 '+pull+'px'},{translate:'0 -7px'},{translate:'0 0'}],{duration:380,easing:'ease-out'});
+  if(!cancelled&&pull>18){toggle();sway()}
+};
+cord.addEventListener('pointerup',()=>release(false));
+cord.addEventListener('pointercancel',()=>release(true));
+/* toque, clic o teclado: la cuerda baja sola */
+cord.addEventListener('click',e=>{
+  if(dragged&&e.detail){dragged=false;return}
+  dragged=false;
+  if(fxMoves.matches)swing.animate([{translate:'0 0'},{translate:'0 34px',offset:.35},{translate:'0 -7px',offset:.7},{translate:'0 0'}],{duration:480,easing:'ease-out'});
+  window.setTimeout(()=>{toggle();sway()},fxMoves.matches?160:0);
 });
 })();
 /* El boli dibuja la R del icono de la web. Un único avance (0 a 1) mueve la punta y la tinta:
