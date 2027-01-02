@@ -4123,19 +4123,29 @@ a:focus:not(:focus-visible),
 .foco.luz .hero-copy :is(.eyebrow,h1,.intro) {
   color: #1B2781;
 }
-/* Con la luz encendida, al revés de lo normal: fondo amarillo y botones blancos */
+/* Con la luz encendida, al revés de lo normal: fondo cálido y botones blancos */
 .foco .hero-art:before {
-  background: linear-gradient(90deg,#F4C86A 0%,rgba(244,200,106,.7) 25%,rgba(244,200,106,.22) 65%,rgba(244,200,106,.04) 100%),linear-gradient(0deg,#F4C86A 0%,#F4C86A 6%,rgba(244,200,106,.88) 15%,rgba(244,200,106,.7) 27%,rgba(244,200,106,.44) 41%,rgba(244,200,106,.2) 55%,rgba(244,200,106,.06) 68%,transparent 78%,rgba(244,200,106,.14) 100%);
+  background: linear-gradient(90deg,#FBE9C1 0%,rgba(251,233,193,.7) 25%,rgba(251,233,193,.22) 65%,rgba(251,233,193,.04) 100%),linear-gradient(0deg,#FBE9C1 0%,#FBE9C1 6%,rgba(251,233,193,.88) 15%,rgba(251,233,193,.7) 27%,rgba(251,233,193,.44) 41%,rgba(251,233,193,.2) 55%,rgba(251,233,193,.06) 68%,transparent 78%,rgba(251,233,193,.14) 100%);
 }
 @media (max-width:520px) {
   .foco .hero-art:before {
-    background: linear-gradient(90deg,rgba(244,200,106,.74) 0%,rgba(244,200,106,.44) 44%,rgba(244,200,106,.08) 100%),linear-gradient(0deg,#F4C86A 0%,#F4C86A 7%,rgba(244,200,106,.88) 17%,rgba(244,200,106,.7) 30%,rgba(244,200,106,.42) 45%,rgba(244,200,106,.18) 60%,rgba(244,200,106,.05) 73%,transparent 82%,rgba(244,200,106,.12) 100%);
+    background: linear-gradient(90deg,rgba(251,233,193,.74) 0%,rgba(251,233,193,.44) 44%,rgba(251,233,193,.08) 100%),linear-gradient(0deg,#FBE9C1 0%,#FBE9C1 7%,rgba(251,233,193,.88) 17%,rgba(251,233,193,.7) 30%,rgba(251,233,193,.42) 45%,rgba(251,233,193,.18) 60%,rgba(251,233,193,.05) 73%,transparent 82%,rgba(251,233,193,.12) 100%);
   }
 }
 @media (min-width:801px) {
   .foco .hero-art:before {
-    background: linear-gradient(90deg,#F4C86A 0%,rgba(244,200,106,.94) 30%,rgba(244,200,106,.76) 44%,rgba(244,200,106,.2) 60%,rgba(244,200,106,.02) 100%),linear-gradient(0deg,#F4C86A 0%,#F4C86A 5%,rgba(244,200,106,.6) 20%,transparent 55%);
+    background: linear-gradient(90deg,#FBE9C1 0%,rgba(251,233,193,.94) 30%,rgba(251,233,193,.76) 44%,rgba(251,233,193,.2) 60%,rgba(251,233,193,.02) 100%),linear-gradient(0deg,#FBE9C1 0%,#FBE9C1 5%,rgba(251,233,193,.6) 20%,transparent 55%);
   }
+}
+/* El amarillo solo como luz: un baño translúcido que sale desde la cuerda */
+.foco .hero-art:after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(ellipse 85% 95% at 86% 0%,rgba(244,200,106,.75),rgba(244,200,106,.3) 45%,transparent 78%);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
 }
 .foco.luz .topbar .nav a.contact-link:is(a,#_) {
   background: #FAF0E6!important;
