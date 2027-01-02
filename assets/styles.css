@@ -4097,26 +4097,22 @@ a:focus:not(:focus-visible),
   }
 }
 
-/* Lámpara de la portada */
-.hero-photo img.hero-lit {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity .35s ease;
-}
-.luz .hero-photo img.hero-lit {
-  opacity: .85;
-}
+/* Portada apagada y encendida con la cuerda */
 .hero-dark,
-.ceiling,
 .pull-cord {
   display: none;
 }
-.foco .hero-art {
-  background: #0B0E28;
+.foco .hero-dark {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: rgba(11,14,40,.94);
+  transition: opacity .45s ease;
 }
-.foco .hero-art:before {
-  display: none;
+.foco.luz .hero-dark {
+  opacity: 0;
 }
 .foco .hero-copy :is(.eyebrow,h1,.intro) {
   color: #FAF0E6;
@@ -4124,74 +4120,38 @@ a:focus:not(:focus-visible),
 .foco .hero-copy .eyebrow:before {
   background: currentColor;
 }
-.foco .hero-dark {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
+.foco.luz .hero-copy :is(.eyebrow,h1,.intro) {
+  color: #1B2781;
 }
-.dark-room {
-  fill: #0B0E28;
-  opacity: .95;
-  transition: opacity .35s ease;
+/* Con la luz encendida, al revés de lo normal: fondo amarillo y botones blancos */
+.foco .hero-art:before {
+  background: linear-gradient(90deg,#F4C86A 0%,rgba(244,200,106,.7) 25%,rgba(244,200,106,.22) 65%,rgba(244,200,106,.04) 100%),linear-gradient(0deg,#F4C86A 0%,#F4C86A 6%,rgba(244,200,106,.88) 15%,rgba(244,200,106,.7) 27%,rgba(244,200,106,.44) 41%,rgba(244,200,106,.2) 55%,rgba(244,200,106,.06) 68%,transparent 78%,rgba(244,200,106,.14) 100%);
 }
-.luz .dark-room {
-  opacity: .88;
+@media (max-width:520px) {
+  .foco .hero-art:before {
+    background: linear-gradient(90deg,rgba(244,200,106,.74) 0%,rgba(244,200,106,.44) 44%,rgba(244,200,106,.08) 100%),linear-gradient(0deg,#F4C86A 0%,#F4C86A 7%,rgba(244,200,106,.88) 17%,rgba(244,200,106,.7) 30%,rgba(244,200,106,.42) 45%,rgba(244,200,106,.18) 60%,rgba(244,200,106,.05) 73%,transparent 82%,rgba(244,200,106,.12) 100%);
+  }
 }
-.cone {
-  opacity: 0;
-  transition: opacity .25s ease;
+@media (min-width:801px) {
+  .foco .hero-art:before {
+    background: linear-gradient(90deg,#F4C86A 0%,rgba(244,200,106,.94) 30%,rgba(244,200,106,.76) 44%,rgba(244,200,106,.2) 60%,rgba(244,200,106,.02) 100%),linear-gradient(0deg,#F4C86A 0%,#F4C86A 5%,rgba(244,200,106,.6) 20%,transparent 55%);
+  }
 }
-.luz .cone {
-  opacity: 1;
+.foco.luz .topbar .nav a.contact-link:is(a,#_) {
+  background: #FAF0E6!important;
+  color: #10152F!important;
 }
-.luz .cone-glow {
-  mix-blend-mode: soft-light;
-  opacity: .9;
-}
-.foco .ceiling {
-  display: block;
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  translate: -50% 0;
-  pointer-events: none;
-  animation: lampara-baja .9s cubic-bezier(.3,1.4,.5,1) .25s backwards;
-}
-.ceiling-wire {
-  position: absolute;
-  top: -40px;
-  left: calc(50% - 3px);
-  width: 6px;
-  bottom: 40%;
-  background: #10152F;
-  box-shadow: 0 0 0 1px rgba(250,240,230,.35);
-}
-.hang-lamp {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(5px 6px 0 #10152F) drop-shadow(0 0 1px rgba(250,240,230,.8));
-}
-.lamp-lens {
-  fill: #59649B;
-}
-.luz .lamp-lens {
-  fill: #FFF3CF;
+.foco.luz .topbar .nav a.contact-link:is(a,#_):hover {
+  background: #F4C86A!important;
 }
 .foco .pull-cord {
   display: block;
   position: absolute;
   z-index: 3;
   top: 0;
+  right: max(20px,7vw);
+  height: 190px;
   width: 56px;
-  translate: -50% 0;
   padding: 0;
   border: 0;
   background: none;
@@ -4200,7 +4160,7 @@ a:focus:not(:focus-visible),
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
-  animation: lampara-baja .9s cubic-bezier(.3,1.4,.5,1) .4s backwards;
+  animation: cuerda-baja .9s cubic-bezier(.3,1.4,.5,1) .4s backwards;
 }
 .pull-cord:active {
   cursor: grabbing;
@@ -4232,7 +4192,6 @@ a:focus:not(:focus-visible),
   box-shadow: 3px 4px 0 #10152F;
   transition: background .2s;
 }
-.pull-cord:hover .cord-knob,
 .luz .cord-knob {
   background: #FAF0E6;
 }
@@ -4252,42 +4211,27 @@ a:focus:not(:focus-visible),
   transition: opacity .3s;
 }
 .luz .cord-tag {
-  opacity: 0;
+  background: #FAF0E6;
 }
 .pull-cord:focus {
   outline: none;
 }
 .pull-cord:focus-visible .cord-knob {
-  outline: 3px solid #FAF0E6;
+  outline: 3px solid #59649B;
   outline-offset: 4px;
 }
-@keyframes lampara-baja {0%{transform:translateY(-130%)}100%{transform:translateY(0)}}
-@media (min-width:801px) {
-  /* La foto va a la derecha para que la cara no quede bajo el texto */
-  .hero-photo img {
-    -webkit-mask-image: linear-gradient(90deg,transparent,#000 18%);
-    mask-image: linear-gradient(90deg,transparent,#000 18%);
-    transform: translateX(13%);
-  }
-}
+@keyframes cuerda-baja {0%{transform:translateY(-130%)}100%{transform:translateY(0)}}
 @media (max-width:520px) {
-  /* Móvil: la foto arriba, para verte, y el texto debajo */
-  .hero {
-    align-items: flex-end;
-    padding-top: 300px;
+  .foco .pull-cord {
+    right: 14px;
+    height: 112px;
   }
-  .hero-photo img {
-    height: 62%;
-    object-position: 45% 0;
-    -webkit-mask-image: linear-gradient(#000 72%,transparent);
-    mask-image: linear-gradient(#000 72%,transparent);
+  .cord-tag {
+    font-size: 11px;
   }
 }
 @media (prefers-reduced-motion:reduce) {
-  .hero-photo img.hero-lit,
-  .dark-room,
-  .cone,
-  .foco .ceiling,
+  .foco .hero-dark,
   .foco .pull-cord {
     transition: none;
     animation: none;

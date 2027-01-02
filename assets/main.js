@@ -572,26 +572,11 @@ document.querySelectorAll('.doodle').forEach(el=>fxButton(el,()=>{
   if(!fxMoves.matches)return;
   el.animate([{scale:1},{scale:.84},{scale:1.1},{scale:1}],{duration:320,easing:'ease-out'});
 }));
-/* Lámpara de la portada: se tira de la cuerda y la luz cae desde arriba */
+/* Cuerda de la portada: se tira de ella y se enciende la luz */
 (()=>{
 const cord=document.querySelector('.pull-cord');if(!cord)return;
-const root=document.documentElement,hero=document.querySelector('.hero'),photo=hero.querySelector('.hero-photo img'),ceiling=hero.querySelector('.ceiling'),swing=cord.querySelector('.cord-swing');
+const root=document.documentElement,swing=cord.querySelector('.cord-swing');
 window.focoListo=true;root.classList.add('foco');
-/* La lámpara se cuelga justo encima de la cara, esté donde esté la foto en cada pantalla */
-function place(){
-  const box=hero.getBoundingClientRect(),width=box.width,height=box.height,small=width<=520;
-  const w=photo.offsetWidth,h=photo.offsetHeight,scale=Math.max(w/2000,h/1500),rw=2000*scale,rh=1500*scale;
-  const [px,py]=getComputedStyle(photo).objectPosition.split(' ').map(v=>parseFloat(v)/100);
-  const shift=new DOMMatrix(getComputedStyle(photo).transform).m41;
-  const x=shift+(w-rw)*px+.47*rw,head=(h-rh)*py+.27*rh;
-  const lampWidth=small?92:138,bottom=Math.max(lampWidth*.85,Math.min(head-6,lampWidth*1.15));
-  ceiling.style.cssText='left:'+x+'px;width:'+lampWidth+'px;height:'+bottom+'px';
-  cord.style.left=Math.min(width-34,x+lampWidth*.5+(small?26:48))+'px';
-  cord.style.height=(bottom+(small?54:80))+'px';
-  const top=lampWidth*.4,spread=small?width*.47:Math.min(290,width*.24),y=bottom-6;
-  hero.querySelectorAll('.cone').forEach(p=>p.setAttribute('d',`M${x-top} ${y}H${x+top}L${x+spread} ${height+40}H${x-spread}Z`));
-}
-place();addEventListener('resize',place);photo.addEventListener('load',place);
 function toggle(){
   const on=root.classList.toggle('luz');
   cord.setAttribute('aria-pressed',on);
