@@ -4135,15 +4135,15 @@ a:focus:not(:focus-visible),
 }
 @media (min-width:521px) {
   .foco .hero-art {
-    left: 45%;
+    left: 38%;
   }
   .foco .hero-copy {
     width: 45%;
   }
   .foco .hero-photo img {
-    object-position: 36% 56%;
-    -webkit-mask-image: linear-gradient(90deg,transparent,#000 17%);
-    mask-image: linear-gradient(90deg,transparent,#000 17%);
+    object-position: 10% 56%;
+    -webkit-mask-image: linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.04) 6.9%,rgba(0,0,0,0.15) 13.8%,rgba(0,0,0,0.34) 20.7%,rgba(0,0,0,0.58) 27.6%,rgba(0,0,0,0.8) 34.5%,rgba(0,0,0,0.94) 40.5%,rgba(0,0,0,1) 46%);
+    mask-image: linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.04) 6.9%,rgba(0,0,0,0.15) 13.8%,rgba(0,0,0,0.34) 20.7%,rgba(0,0,0,0.58) 27.6%,rgba(0,0,0,0.8) 34.5%,rgba(0,0,0,0.94) 40.5%,rgba(0,0,0,1) 46%);
   }
 }
 @media (min-width:521px) and (max-width:1000px) {
@@ -4158,13 +4158,13 @@ a:focus:not(:focus-visible),
   }
   .foco .hero-art {
     bottom: auto;
-    height: 360px;
+    height: 440px;
   }
   .foco .hero-photo img {
     height: 100%;
-    object-position: 35% 0;
-    -webkit-mask-image: linear-gradient(#000 82%,transparent);
-    mask-image: linear-gradient(#000 82%,transparent);
+    object-position: 40% 0;
+    -webkit-mask-image: linear-gradient(rgba(0,0,0,1) 50%,rgba(0,0,0,0.94) 56.0%,rgba(0,0,0,0.8) 62.5%,rgba(0,0,0,0.58) 70.0%,rgba(0,0,0,0.34) 77.5%,rgba(0,0,0,0.15) 85.0%,rgba(0,0,0,0.04) 92.5%,rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(rgba(0,0,0,1) 50%,rgba(0,0,0,0.94) 56.0%,rgba(0,0,0,0.8) 62.5%,rgba(0,0,0,0.58) 70.0%,rgba(0,0,0,0.34) 77.5%,rgba(0,0,0,0.15) 85.0%,rgba(0,0,0,0.04) 92.5%,rgba(0,0,0,0) 100%);
   }
 }
 .foco.luz .topbar .nav a.contact-link:is(a,#_) {
