@@ -572,6 +572,20 @@ document.querySelectorAll('.doodle').forEach(el=>fxButton(el,()=>{
   if(!fxMoves.matches)return;
   el.animate([{scale:1},{scale:.84},{scale:1.1},{scale:1}],{duration:320,easing:'ease-out'});
 }));
+/* Foco de la portada: empieza a oscuras y al encenderlo aparece la foto */
+(()=>{
+const lamp=document.querySelector('.stage-lamp');if(!lamp)return;
+const root=document.documentElement;
+window.focoListo=true;root.classList.add('foco');
+lamp.addEventListener('click',()=>{
+  const on=root.classList.toggle('luz');
+  lamp.setAttribute('aria-pressed',on);
+  lamp.querySelector('.lamp-label').textContent=on?'Apágalo':'Enciéndelo';
+  /* chasquido del interruptor y zumbido de la lámpara al calentarse */
+  fxTone(on?1500:900,0,.05,.09,'square');
+  if(on)fxTone(110,.05,.7,.08,'triangle');
+});
+})();
 /* El boli dibuja la R del icono de la web. Un único avance (0 a 1) mueve la punta y la tinta:
    el primer tramo lleva la punta, sin tinta, al inicio de la letra; el resto escribe y vuelve al sitio. */
 const penHand=document.querySelector('.pen-hand'),penLine=document.querySelector('.pen-scribble'),pen=penHand.closest('.about-pen');
